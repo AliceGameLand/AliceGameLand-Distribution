@@ -1,5 +1,5 @@
 {
-  "version": "1.0.248",
+  "version": "1.0.250",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -1687,7 +1687,7 @@
         "largeImageText": "혜안져스 미니게임2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/hyean-minigames-2-v1.0.0/hyean-minigames-2.png"
       },
-      "version": "1.0.3",
+      "version": "1.0.5",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -2336,6 +2336,39 @@
             "MD5": "af14f654ae0f496d0aaa2deac0faff65",
             "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/UhZjVKiD/ComplementaryUnbound_r5.9.1.zip",
             "path": "shaderpacks/ComplementaryUnbound_r5.9.1.zip"
+          }
+        },
+        {
+          "id": "AliceArena-26.2-1.2.2.jar",
+          "name": "AliceArena-26.2-1.2.2",
+          "type": "File",
+          "artifact": {
+            "size": 72568,
+            "MD5": "184266347705fa3567de93af43320d44",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-system-v1.0.249/AliceArena-26.2-1.2.2.jar",
+            "path": "mods/AliceArena-26.2-1.2.2.jar"
+          }
+        },
+        {
+          "id": "ogcore-neoforge-26.2-1.3.1.jar",
+          "name": "ogcore-neoforge-26.2-1.3.1.jar",
+          "type": "File",
+          "artifact": {
+            "size": 88570,
+            "MD5": "58ecbea7d6971fd943a3f9f447dec30a",
+            "url": "https://mediafilez.forgecdn.net/files/9806/953/ogcore-neoforge-26.2-1.3.1.jar",
+            "path": "mods/ogcore-neoforge-26.2-1.3.1.jar"
+          }
+        },
+        {
+          "id": "furnitureog-neoforge-26.2-1.0.0.jar",
+          "name": "furnitureog-neoforge-26.2-1.0.0.jar",
+          "type": "File",
+          "artifact": {
+            "size": 241774,
+            "MD5": "54fc0c6c6fb61bc2b6042169fcd9665a",
+            "url": "https://mediafilez.forgecdn.net/files/9572/70/furnitureog-neoforge-26.2-1.0.0.jar",
+            "path": "mods/furnitureog-neoforge-26.2-1.0.0.jar"
           }
         }
       ]

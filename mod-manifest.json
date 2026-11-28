@@ -49,6 +49,13 @@
     "sha256": "a3292dadb1caf7ad220d3a4b68abff2ad58592ddd372160f9cf66c57d159b539"
   },
   {
+    "file": "furnitureog-neoforge-26.2-1.0.0.jar",
+    "license": "MIT",
+    "source": "https://mediafilez.forgecdn.net/files/9572/70/furnitureog-neoforge-26.2-1.0.0.jar",
+    "sha1": "aedbf38af8b688d6cef3bf43e8bb96be3d738d78",
+    "sha256": "4c973374384aa8e1d5596a9e258cd2d0b534e81083f48e79be9ae42a2bf2689b"
+  },
+  {
     "file": "ImmediatelyFast-NeoForge-1.16.3+26.2.jar",
     "license": "LGPL-3.0-or-later",
     "source": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/client-v1.0.0/mod--ImmediatelyFast-NeoForge-1.16.3%2B26.2.jar",
@@ -89,6 +96,13 @@
     "source": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/client-v1.0.0/mod--moreculling-neoforge-26.2-1.8.1.jar",
     "sha1": "2efd4033809fdb70e6cbb9bf9ef61efcbd02d99d",
     "sha256": "2fc3af6b340a6d3873c32c9a637f66cecc7aa87adca17622828bc8f56bf79623"
+  },
+  {
+    "file": "ogcore-neoforge-26.2-1.3.1.jar",
+    "license": "MIT",
+    "source": "https://mediafilez.forgecdn.net/files/9806/953/ogcore-neoforge-26.2-1.3.1.jar",
+    "sha1": "d57586b50dd736095948276954ba1f3dba56bd30",
+    "sha256": "53b5320bb619f91a5a9140c9a610db8b81d287a288d0bbc4306a8a308ad64a77"
   },
   {
     "file": "PlayerAnimationLibMerged-1.2.6+mc.26.2.jar",
