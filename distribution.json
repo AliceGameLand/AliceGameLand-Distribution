@@ -1,5 +1,5 @@
 {
-  "version": "1.0.258",
+  "version": "1.0.259",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -1687,7 +1687,7 @@
         "largeImageText": "혜안져스 미니게임2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/hyean-minigames-2-v1.0.0/hyean-minigames-2.png"
       },
-      "version": "1.0.13",
+      "version": "1.0.14",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -2340,12 +2340,12 @@
         },
         {
           "id": "AliceArena-26.2-1.2.2.jar",
-          "name": "AliceArena-26.2-1.2.11",
+          "name": "AliceArena-26.2-1.2.12",
           "type": "File",
           "artifact": {
-            "size": 81107,
-            "MD5": "6265ac3a3755fb036560db56afbd9a5b",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-onefight-shield-colors-v1.0.258/AliceArena-26.2-1.2.11.jar",
+            "size": 148751,
+            "MD5": "af371dd206960f56af2a795bd04c0a07",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-onefight-shield-finish-v1.0.259/AliceArena-26.2-1.2.12.jar",
             "path": "mods/AliceArena-26.2-1.2.2.jar"
           }
         },
