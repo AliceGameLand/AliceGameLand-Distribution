@@ -1,5 +1,5 @@
 {
-  "version": "1.0.254",
+  "version": "1.0.255",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -1687,7 +1687,7 @@
         "largeImageText": "혜안져스 미니게임2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/hyean-minigames-2-v1.0.0/hyean-minigames-2.png"
       },
-      "version": "1.0.9",
+      "version": "1.0.10",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -2340,12 +2340,12 @@
         },
         {
           "id": "AliceArena-26.2-1.2.2.jar",
-          "name": "AliceArena-26.2-1.2.7",
+          "name": "AliceArena-26.2-1.2.8",
           "type": "File",
           "artifact": {
-            "size": 81017,
-            "MD5": "ba303b1b234889fb2bf17c69f643ea5f",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-onefight-shrink-v1.0.254/AliceArena-26.2-1.2.7.jar",
+            "size": 85255,
+            "MD5": "5578898d3b415200bc0bb166307d18d7",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-english-timer-v1.0.255/AliceArena-26.2-1.2.8.jar",
             "path": "mods/AliceArena-26.2-1.2.2.jar"
           }
         },
