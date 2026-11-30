@@ -14,9 +14,22 @@ const existing = distribution.servers.find(server => server.id === id)
 const name = existing?.name ?? '혜안져스 크라임씬2'
 const address = 'alicehiyam-oracle.dreamcraft.kr:25566'
 const asset = 'crime-scene2-servers.dat'
+const iconAsset = 'crime-scene2.png'
+const releases = 'https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/'
+const icon = `${releases}crime-scene2-mods-icon-v1.0.273/${iconAsset}`
+const retiredPaths = new Set([
+    'mods/cushionbackport-26.2-NeoForge-1.0.5.jar',
+    'mods/emotecraft-for-MC26.2-3.4.0-b.build.162.jar',
+    'mods/PlayerAnimationLibMerged-1.2.6+mc.26.2.jar',
+    'config/cushionbackport.json',
+    'config/emotecraft.json',
+])
 const basePaths = new Set(base.modules.map(module => module.artifact?.path).filter(Boolean))
-const modules = structuredClone(existing?.modules ?? original.modules.filter(module =>
+const previousModules = existing?.modules ?? original.modules.filter(module =>
     module.type === 'NeoForge' || (module.artifact?.path !== 'resourcepacks/pack.zip' && basePaths.has(module.artifact?.path))
+)
+const modules = structuredClone(previousModules.filter(({ artifact }) =>
+    !retiredPaths.has(artifact?.path) && !artifact?.path?.startsWith('emotes/')
 ))
 for (const destination of ['servers.dat', 'options.txt']) {
     assert.ok(modules.some(module => module.artifact?.path === destination), destination)
@@ -30,9 +43,10 @@ function nextPatch(version) {
     return parts.join('.')
 }
 const addressChanged = existing?.address !== address
-if (addressChanged) distribution.version = nextPatch(distribution.version)
+const serverChanged = addressChanged || existing?.icon !== icon || existing?.discord?.largeImageKey !== icon || modules.length !== previousModules.length
+if (serverChanged) distribution.version = nextPatch(distribution.version)
 const releaseTag = 'crime-scene2-v' + distribution.version
-const releaseBase = 'https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/' + releaseTag
+const releaseBase = releases + releaseTag
 
 function nbtString(value) {
     const bytes = Buffer.from(value, 'utf8')
@@ -56,13 +70,15 @@ if (addressChanged) {
 
 const server = existing ?? {
     ...original,
-    id, name, address, modules,
-    discord: { ...original.discord, shortId: name, largeImageText: name },
+    id, name, address, icon, modules,
+    discord: { shortId: name, largeImageText: name, largeImageKey: icon },
     version: '1.0.0',
     mainServer: false,
 }
-if (existing && addressChanged) {
+if (existing && serverChanged) {
     existing.address = address
+    existing.icon = icon
+    existing.discord.largeImageKey = icon
     existing.modules = modules
     existing.version = nextPatch(existing.version)
 }
@@ -72,6 +88,7 @@ if (!existing) {
 
 const stage = path.join(root, 'crime-scene2-release-assets')
 await fs.mkdir(stage, { recursive: true })
+await fs.copyFile(path.join(root, 'server-icons', iconAsset), path.join(stage, iconAsset))
 await fs.writeFile(path.join(stage, asset), serverList)
 await fs.writeFile(path.join(stage, 'distribution.json'), JSON.stringify(distribution, null, 2) + '\n')
 console.log(`Prepared ${id} at ${address} in distribution ${distribution.version}`)
