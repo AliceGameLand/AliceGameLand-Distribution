@@ -1,5 +1,5 @@
 {
-  "version": "1.0.266",
+  "version": "1.0.267",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -4346,7 +4346,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-v1.0.1/crime-scene.png"
       },
-      "version": "1.0.6",
+      "version": "1.0.7",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4707,9 +4707,9 @@
           "name": "AliceSceneAudio-26.2-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 4050193,
-            "MD5": "7ba9142849f1b337e7518d0c7c712af9",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-room-soundscape-v1.0.266/mod--AliceSceneAudio-26.2-1.2.0.jar",
+            "size": 4102589,
+            "MD5": "87240ac80a77da7866b198420d3abe13",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-movement-v1.0.267/mod--AliceSceneAudio-26.2-1.2.1.jar",
             "path": "mods/AliceSceneAudio-26.2-1.0.0.jar"
           }
         },
