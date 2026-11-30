@@ -1,0 +1,6 @@
+resourcePacks:["vanilla","mod_resources"]
+incompatibleResourcePacks:[]
+lang:ko_kr
+onboardAccessibility:false
+tutorialStep:none
+guiScale:4

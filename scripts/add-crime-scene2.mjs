@@ -16,9 +16,9 @@ const address = 'alicehiyam-oracle.dreamcraft.kr:25566'
 const asset = 'crime-scene2-servers.dat'
 const basePaths = new Set(base.modules.map(module => module.artifact?.path).filter(Boolean))
 const modules = structuredClone(existing?.modules ?? original.modules.filter(module =>
-    module.type === 'NeoForge' || basePaths.has(module.artifact?.path)
+    module.type === 'NeoForge' || (module.artifact?.path !== 'resourcepacks/pack.zip' && basePaths.has(module.artifact?.path))
 ))
-for (const destination of ['servers.dat', 'options.txt', 'resourcepacks/pack.zip']) {
+for (const destination of ['servers.dat', 'options.txt']) {
     assert.ok(modules.some(module => module.artifact?.path === destination), destination)
 }
 assert.ok(modules.some(module => module.artifact?.path?.startsWith('mods/camera-neoforge-')))

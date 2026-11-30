@@ -1,5 +1,5 @@
 {
-  "version": "1.0.262",
+  "version": "1.0.263",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -4346,7 +4346,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-v1.0.1/crime-scene.png"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4679,6 +4679,17 @@
               }
             }
           ]
+        },
+        {
+          "id": "AliceSkeldHud-26.2-1.0.0.jar",
+          "name": "AliceSkeldHud-26.2-1.0.0.jar",
+          "type": "File",
+          "artifact": {
+            "size": 6078,
+            "MD5": "f767630f5c9732f0c7b227d76c2d69a3",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-location-v1.0.263/AliceSkeldHud-26.2-1.0.0.jar",
+            "path": "mods/AliceSkeldHud-26.2-1.0.0.jar"
+          }
         },
         {
           "id": "AliceCrewmates-26.2-1.0.0.jar",
@@ -5098,23 +5109,12 @@
           }
         },
         {
-          "id": "pack.zip",
-          "name": "pack.zip",
-          "type": "File",
-          "artifact": {
-            "size": 19084252,
-            "MD5": "884c24415e5d078988760e0b81a20723",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/client-v1.0.0/resourcepacks--pack.zip?v=19bcf55b4b45",
-            "path": "resourcepacks/pack.zip"
-          }
-        },
-        {
           "id": "options.txt",
           "name": "options.txt",
           "type": "File",
           "artifact": {
-            "size": 154,
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-tutorial-v1.2.6/AliceCrimeScene-26.2-options.txt",
+            "size": 138,
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-location-v1.0.263/AliceCrimeScene2-options.txt",
             "path": "options.txt"
           }
         },
