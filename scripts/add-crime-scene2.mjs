@@ -10,11 +10,12 @@ const base = distribution.servers.find(server => server.id === 'AliceGameLand-26
 assert.ok(original && base, 'Crime Scene and GameLand entries are required')
 
 const id = 'AliceCrimeScene2-26.2'
-const name = '혜안져스 크라임씬2'
-const address = 'alicehiyam-oracle.dreamcraft.kr:25569'
+const existing = distribution.servers.find(server => server.id === id)
+const name = existing?.name ?? '혜안져스 크라임씬2'
+const address = 'alicehiyam-oracle.dreamcraft.kr:25566'
 const asset = 'crime-scene2-servers.dat'
 const basePaths = new Set(base.modules.map(module => module.artifact?.path).filter(Boolean))
-const modules = structuredClone(original.modules.filter(module =>
+const modules = structuredClone(existing?.modules ?? original.modules.filter(module =>
     module.type === 'NeoForge' || basePaths.has(module.artifact?.path)
 ))
 for (const destination of ['servers.dat', 'options.txt', 'resourcepacks/pack.zip']) {
@@ -22,13 +23,14 @@ for (const destination of ['servers.dat', 'options.txt', 'resourcepacks/pack.zip
 }
 assert.ok(modules.some(module => module.artifact?.path?.startsWith('mods/camera-neoforge-')))
 
-const existing = distribution.servers.find(server => server.id === id)
-if (!existing) {
-    const parts = distribution.version.split('.').map(Number)
+function nextPatch(version) {
+    const parts = version.split('.').map(Number)
     assert.ok(parts.length === 3 && parts.every(Number.isInteger), 'Invalid distribution version')
     parts[2]++
-    distribution.version = parts.join('.')
+    return parts.join('.')
 }
+const addressChanged = existing?.address !== address
+if (addressChanged) distribution.version = nextPatch(distribution.version)
 const releaseTag = 'crime-scene2-v' + distribution.version
 const releaseBase = 'https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/' + releaseTag
 
@@ -48,18 +50,23 @@ const serverList = Buffer.concat([
     Buffer.from([0, 0]),
 ])
 const serverListModule = modules.find(module => module.artifact?.path === 'servers.dat')
-serverListModule.artifact = { size: serverList.length, url: releaseBase + '/' + asset, path: 'servers.dat' }
+if (addressChanged) {
+    serverListModule.artifact = { size: serverList.length, url: releaseBase + '/' + asset, path: 'servers.dat' }
+}
 
-const server = {
+const server = existing ?? {
     ...original,
     id, name, address, modules,
     discord: { ...original.discord, shortId: name, largeImageText: name },
     version: '1.0.0',
     mainServer: false,
 }
-if (existing) {
-    assert.deepEqual(existing, server, 'Existing Crime Scene 2 entry differs')
-} else {
+if (existing && addressChanged) {
+    existing.address = address
+    existing.modules = modules
+    existing.version = nextPatch(existing.version)
+}
+if (!existing) {
     distribution.servers.splice(distribution.servers.indexOf(original) + 1, 0, server)
 }
 
@@ -67,4 +74,4 @@ const stage = path.join(root, 'crime-scene2-release-assets')
 await fs.mkdir(stage, { recursive: true })
 await fs.writeFile(path.join(stage, asset), serverList)
 await fs.writeFile(path.join(stage, 'distribution.json'), JSON.stringify(distribution, null, 2) + '\n')
-console.log(`Prepared ${id} at ${address} for ${releaseTag}`)
+console.log(`Prepared ${id} at ${address} in distribution ${distribution.version}`)
