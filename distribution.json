@@ -1,5 +1,5 @@
 {
-  "version": "1.0.269",
+  "version": "1.0.270",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -4346,7 +4346,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-v1.0.1/crime-scene.png"
       },
-      "version": "1.0.9",
+      "version": "1.0.10",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4707,9 +4707,9 @@
           "name": "AliceSceneAudio-26.2-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 2241380,
-            "MD5": "8c3ed7bba5b9e52fe78f1b60ded86ce2",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-classic-mix-v1.0.268/mod--AliceSceneAudio-26.2-1.2.2.jar",
+            "size": 25636189,
+            "MD5": "12a5b0cdce2d97d65200d5bbceee79f5",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-skeld-ambience-v1.0.270/mod--AliceSceneAudio-26.2-1.2.3.jar",
             "path": "mods/AliceSceneAudio-26.2-1.0.0.jar"
           }
         },
