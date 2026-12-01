@@ -1,5 +1,5 @@
 {
-  "version": "1.0.273",
+  "version": "1.0.274",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -4346,7 +4346,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-mods-icon-v1.0.273/crime-scene2.png"
       },
-      "version": "1.0.13",
+      "version": "1.0.14",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4696,10 +4696,32 @@
           "name": "AliceCrewmates-26.2-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 27185,
-            "MD5": "85b04470fd3483e9c429439dc90d7c4a",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-dot-sky-blue-v1.0.272/AliceCrewmates-26.2-1.1.1.jar",
+            "size": 29998,
+            "MD5": "62aa6c555487a03c79da3d51558381fc",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-talking-heads-v1.0.274/AliceCrewmates-26.2-1.2.0.jar",
             "path": "mods/AliceCrewmates-26.2-1.0.0.jar"
+          }
+        },
+        {
+          "id": "plasmovoice-neoforge-26.2-2.1.17.jar",
+          "name": "plasmovoice-neoforge-26.2-2.1.17.jar",
+          "type": "File",
+          "artifact": {
+            "size": 12220926,
+            "MD5": "2a18a77d6e366345ea69d4f226e041c1",
+            "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QqZ4grre/plasmovoice-neoforge-26.2-2.1.17.jar",
+            "path": "mods/plasmovoice-neoforge-26.2-2.1.17.jar"
+          }
+        },
+        {
+          "id": "talking-heads-1.1.4+26.2+neoforge.jar",
+          "name": "talking-heads-1.1.4+26.2+neoforge.jar",
+          "type": "File",
+          "artifact": {
+            "size": 285532,
+            "MD5": "2a521be41e3863d8af23cd12a6721185",
+            "url": "https://cdn.modrinth.com/data/Os35nfkh/versions/IpOnglbr/talking-heads-1.1.4%2B26.2%2Bneoforge.jar",
+            "path": "mods/talking-heads-1.1.4+26.2+neoforge.jar"
           }
         },
         {
