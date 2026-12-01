@@ -4714,6 +4714,17 @@
           }
         },
         {
+          "id": "pv-addon-soundphysics-1.1.2.jar",
+          "name": "pv-addon-soundphysics-1.1.2.jar",
+          "type": "File",
+          "artifact": {
+            "size": 16176,
+            "MD5": "11288e50e45acd4a8f463051c26840d8",
+            "url": "https://cdn.modrinth.com/data/K1y8brkJ/versions/kmyhU2jp/pv-addon-soundphysics-1.1.2.jar",
+            "path": "mods/pv-addon-soundphysics-1.1.2.jar"
+          }
+        },
+        {
           "id": "plasmovoice-neoforge-26.2-2.1.17.jar",
           "name": "plasmovoice-neoforge-26.2-2.1.17.jar",
           "type": "File",
