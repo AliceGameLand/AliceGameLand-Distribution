@@ -4703,6 +4703,17 @@
           }
         },
         {
+          "id": "sound-physics-remastered-neoforge-1.5.2+26.2.jar",
+          "name": "sound-physics-remastered-neoforge-1.5.2+26.2.jar",
+          "type": "File",
+          "artifact": {
+            "size": 202183,
+            "MD5": "d94a0ea1cab7c36f102fa574ecf72b18",
+            "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/CA1gc9mX/sound-physics-remastered-neoforge-1.5.2%2B26.2.jar",
+            "path": "mods/sound-physics-remastered-neoforge-1.5.2+26.2.jar"
+          }
+        },
+        {
           "id": "plasmovoice-neoforge-26.2-2.1.17.jar",
           "name": "plasmovoice-neoforge-26.2-2.1.17.jar",
           "type": "File",
