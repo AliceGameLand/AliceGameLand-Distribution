@@ -1,5 +1,5 @@
 {
-  "version": "1.0.274",
+  "version": "1.0.275",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -4346,7 +4346,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-mods-icon-v1.0.273/crime-scene2.png"
       },
-      "version": "1.0.14",
+      "version": "1.0.15",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4696,9 +4696,9 @@
           "name": "AliceCrewmates-26.2-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 29998,
-            "MD5": "62aa6c555487a03c79da3d51558381fc",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-talking-heads-v1.0.274/AliceCrewmates-26.2-1.2.0.jar",
+            "size": 30001,
+            "MD5": "382168e31a2f90629202c7b8ac0ec117",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-sound-physics-v1.0.275/AliceCrewmates-26.2-1.2.1.jar",
             "path": "mods/AliceCrewmates-26.2-1.0.0.jar"
           }
         },
