@@ -1,5 +1,5 @@
 {
-  "version": "1.0.276",
+  "version": "1.0.277",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을 (서버 PC 전용)",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "address": "127.0.0.1:25624",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5816,6 +5816,39 @@
             "MD5": "af14f654ae0f496d0aaa2deac0faff65",
             "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/vr-minigames-v1.0.1/ComplementaryUnbound_r5.9.1.zip",
             "path": "shaderpacks/ComplementaryUnbound_r5.9.1.zip"
+          }
+        },
+        {
+          "id": "AliceSnowVillageClient-1.0.0.jar",
+          "name": "AliceSnowVillageClient-1.0.0.jar",
+          "type": "File",
+          "artifact": {
+            "size": 44190,
+            "MD5": "5d56509833cda3571cb56ee6992079d6",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.277/AliceSnowVillageClient-1.0.0.jar",
+            "path": "mods/AliceSnowVillageClient-1.0.0.jar"
+          }
+        },
+        {
+          "id": "SnowDonationBridge-1.0.0.jar",
+          "name": "SnowDonationBridge-1.0.0.jar",
+          "type": "File",
+          "artifact": {
+            "size": 12530,
+            "MD5": "21a385ab205e91f50cf2dcba12f79c0a",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.277/SnowDonationBridge-1.0.0.jar",
+            "path": "mods/SnowDonationBridge-1.0.0.jar"
+          }
+        },
+        {
+          "id": "donation-neoforge-26.2-3.0.1-patched.jar",
+          "name": "donation-neoforge-26.2-3.0.1-patched.jar",
+          "type": "File",
+          "artifact": {
+            "size": 832561,
+            "MD5": "6aa1be85ac6f8e3f4e2b87a58f0cfb43",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.277/donation-neoforge-26.2-3.0.1-patched.jar",
+            "path": "mods/donation-neoforge-26.2-3.0.1-patched.jar"
           }
         }
       ]
