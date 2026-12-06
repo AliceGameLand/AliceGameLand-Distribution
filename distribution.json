@@ -1,5 +1,5 @@
 {
-  "version": "1.0.288",
+  "version": "1.0.289",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,8 +5167,8 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을 (서버 PC 전용)",
-      "version": "1.0.14",
-      "address": "127.0.0.1:25624",
+      "version": "1.0.15",
+      "address": "175.213.169.48:25624",
       "minecraftVersion": "26.2",
       "javaOptions": {
         "supported": ">=25.x <26",
