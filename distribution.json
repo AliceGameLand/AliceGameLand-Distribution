@@ -1,5 +1,5 @@
 {
-  "version": "1.0.287",
+  "version": "1.0.288",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을 (서버 PC 전용)",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "address": "127.0.0.1:25624",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5823,9 +5823,9 @@
           "name": "AliceSnowVillageClient-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 109535,
-            "MD5": "a3bc62b5f6dce362c96de0f29e407473",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.287/AliceSnowVillageClient-1.0.0.jar",
+            "size": 113493,
+            "MD5": "177d8a38cb0a405dfb0c1d5f3a135800",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.288/AliceSnowVillageClient-1.0.0.jar",
             "path": "mods/AliceSnowVillageClient-1.0.0.jar"
           }
         },
