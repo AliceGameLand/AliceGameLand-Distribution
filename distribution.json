@@ -1,5 +1,5 @@
 {
-  "version": "1.0.302",
+  "version": "1.0.303",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을",
-      "version": "1.0.28",
+      "version": "1.0.29",
       "address": "175.213.169.48:25624",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5849,6 +5849,49 @@
             "MD5": "6aa1be85ac6f8e3f4e2b87a58f0cfb43",
             "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.277/donation-neoforge-26.2-3.0.1-patched.jar",
             "path": "mods/donation-neoforge-26.2-3.0.1-patched.jar"
+          }
+        },
+        {
+          "id": "plasmovoice-neoforge-26.2-2.1.17.jar",
+          "name": "plasmovoice-neoforge-26.2-2.1.17.jar",
+          "type": "File",
+          "artifact": {
+            "size": 12220926,
+            "MD5": "2a18a77d6e366345ea69d4f226e041c1",
+            "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QqZ4grre/plasmovoice-neoforge-26.2-2.1.17.jar",
+            "path": "mods/plasmovoice-neoforge-26.2-2.1.17.jar"
+          }
+        },
+        {
+          "id": "talking-heads-1.1.4+26.2+neoforge.jar",
+          "name": "talking-heads-1.1.4+26.2+neoforge.jar",
+          "type": "File",
+          "artifact": {
+            "size": 285532,
+            "MD5": "2a521be41e3863d8af23cd12a6721185",
+            "url": "https://cdn.modrinth.com/data/Os35nfkh/versions/IpOnglbr/talking-heads-1.1.4%2B26.2%2Bneoforge.jar",
+            "path": "mods/talking-heads-1.1.4+26.2+neoforge.jar"
+          }
+        },
+        {
+          "id": "xaerominimap-neoforge-26.2-26.6.2.jar",
+          "name": "xaerominimap-neoforge-26.2-26.6.2.jar",
+          "type": "File",
+          "artifact": {
+            "size": 2173900,
+            "MD5": "e3dc31f0a48a8c1b7f290254b62ce611",
+            "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/ja3RzZIV/xaerominimap-neoforge-26.2-26.6.2.jar",
+            "path": "mods/xaerominimap-neoforge-26.2-26.6.2.jar"
+          }
+        },
+        {
+          "id": "xaerohud.txt",
+          "name": "xaerohud.txt",
+          "type": "File",
+          "artifact": {
+            "size": 143,
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.303/xaerohud.txt",
+            "path": "config/xaerohud.txt"
           }
         }
       ]
