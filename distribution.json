@@ -1,5 +1,5 @@
 {
-  "version": "1.0.303",
+  "version": "1.0.304",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을",
-      "version": "1.0.29",
+      "version": "1.0.30",
       "address": "175.213.169.48:25624",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5874,24 +5874,34 @@
           }
         },
         {
-          "id": "xaerominimap-neoforge-26.2-26.6.2.jar",
-          "name": "xaerominimap-neoforge-26.2-26.6.2.jar",
+          "id": "journeymap-neoforge-26.2-6.0.10.jar",
+          "name": "journeymap-neoforge-26.2-6.0.10.jar",
           "type": "File",
           "artifact": {
-            "size": 2173900,
-            "MD5": "e3dc31f0a48a8c1b7f290254b62ce611",
-            "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/ja3RzZIV/xaerominimap-neoforge-26.2-26.6.2.jar",
-            "path": "mods/xaerominimap-neoforge-26.2-26.6.2.jar"
+            "size": 4349252,
+            "url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/S0bNIQSq/journeymap-neoforge-26.2-6.0.10.jar",
+            "path": "mods/journeymap-neoforge-26.2-6.0.10.jar",
+            "MD5": "38c759166d0cb0978901ce11e3bf55cb"
           }
         },
         {
-          "id": "xaerohud.txt",
-          "name": "xaerohud.txt",
+          "id": "journeymap.minimap.config",
+          "name": "journeymap.minimap.config",
           "type": "File",
           "artifact": {
-            "size": 143,
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.303/xaerohud.txt",
-            "path": "config/xaerohud.txt"
+            "size": 2321,
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.304/journeymap.minimap.config",
+            "path": "journeymap/config/6.0/journeymap.minimap.config"
+          }
+        },
+        {
+          "id": "journeymap.minimap2.config",
+          "name": "journeymap.minimap2.config",
+          "type": "File",
+          "artifact": {
+            "size": 2336,
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.304/journeymap.minimap2.config",
+            "path": "journeymap/config/6.0/journeymap.minimap2.config"
           }
         }
       ]
