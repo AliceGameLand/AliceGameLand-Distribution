@@ -1,5 +1,5 @@
 {
-  "version": "1.0.371",
+  "version": "1.0.372",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을",
-      "version": "1.0.96",
+      "version": "1.0.97",
       "address": "1c27738ff5904e02f908e701f743b933a97ce4e4c0f32bf4820e826a475d27a.dreamcraft.kr",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5568,14 +5568,14 @@
           }
         },
         {
-          "id": "iris-neoforge-1.11.2+mc26.2.jar",
-          "name": "iris-neoforge-1.11.2+mc26.2.jar",
+          "id": "iris-neoforge-1.11.4+mc26.2.jar",
+          "name": "iris-neoforge-1.11.4+mc26.2.jar",
           "type": "File",
           "artifact": {
-            "size": 2751198,
-            "MD5": "f7d81c2ae001ae4b67c8aa37d10b81ff",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/vr-minigames-v1.0.1/iris-neoforge-1.11.2%2Bmc26.2.jar",
-            "path": "mods/iris-neoforge-1.11.2+mc26.2.jar"
+            "size": 2775477,
+            "MD5": "5a1d2489452cfa3cffd77e6cef742744",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.372/iris-neoforge-1.11.4%2Bmc26.2.jar",
+            "path": "mods/iris-neoforge-1.11.4+mc26.2.jar"
           }
         },
         {
@@ -5623,14 +5623,14 @@
           }
         },
         {
-          "id": "sodium-neoforge-0.9.1+mc26.2.jar",
-          "name": "sodium-neoforge-0.9.1+mc26.2.jar",
+          "id": "sodium-neoforge-0.9.2+mc26.2.jar",
+          "name": "sodium-neoforge-0.9.2+mc26.2.jar",
           "type": "File",
           "artifact": {
-            "size": 1128681,
-            "MD5": "3d78443ef59b6049ecd2847a6055a0b1",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/vr-minigames-v1.0.1/sodium-neoforge-0.9.1%2Bmc26.2.jar",
-            "path": "mods/sodium-neoforge-0.9.1+mc26.2.jar"
+            "size": 1209565,
+            "MD5": "2657a86d13034ad2b38ee77fafaabcfe",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.372/sodium-neoforge-0.9.2%2Bmc26.2.jar",
+            "path": "mods/sodium-neoforge-0.9.2+mc26.2.jar"
           }
         },
         {
@@ -5823,9 +5823,9 @@
           "name": "AliceSnowVillageClient-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 4309532,
-            "MD5": "b86fb5bd93329e78c1c34820f4f5d201",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.370/AliceSnowVillageClient-1.0.0.jar",
+            "size": 4359778,
+            "MD5": "8e39c57f152ae395f90fb0a6a5d85e56",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.372/AliceSnowVillageClient-1.0.0.jar",
             "path": "mods/AliceSnowVillageClient-1.0.0.jar"
           }
         },
@@ -5912,6 +5912,17 @@
             "size": 138,
             "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.371/snow-village-servers.dat",
             "path": "servers.dat"
+          }
+        },
+        {
+          "id": "village-26.2.bin",
+          "name": "village-26.2.bin",
+          "type": "File",
+          "artifact": {
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.372/village-26.2.bin",
+            "path": "config/alicesnow/village-26.2.bin",
+            "size": 12311746,
+            "MD5": "57625cc44f9891863854597857af7886"
           }
         }
       ]
