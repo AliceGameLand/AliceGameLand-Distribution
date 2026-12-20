@@ -1,5 +1,5 @@
 {
-  "version": "1.0.387",
+  "version": "1.0.388",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5167,7 +5167,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을",
-      "version": "1.0.112",
+      "version": "1.0.113",
       "address": "1c27738ff5904e02f908e701f743b933a97ce4e4c0f32bf4820e826a475d27a.dreamcraft.kr",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5823,9 +5823,9 @@
           "name": "AliceSnowVillageClient-1.0.0.jar",
           "type": "File",
           "artifact": {
-            "size": 4415357,
-            "MD5": "5a07538674f047408726d85ea41e9eca",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.387/AliceSnowVillageClient-1.0.0.jar",
+            "size": 4419702,
+            "MD5": "126b7a27bf66bd5faae65c3c742dd4bd",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.388/AliceSnowVillageClient-1.0.0.jar",
             "path": "mods/AliceSnowVillageClient-1.0.0.jar"
           }
         },
@@ -5923,6 +5923,28 @@
             "path": "config/alicesnow/village-26.2.bin",
             "size": 12311746,
             "MD5": "57625cc44f9891863854597857af7886"
+          }
+        },
+        {
+          "id": "auroras-neoforge-mc26.2-1.6.2.jar",
+          "name": "auroras-neoforge-mc26.2-1.6.2.jar",
+          "type": "File",
+          "artifact": {
+            "size": 1598417,
+            "MD5": "285c88fa6357a85b979e22bd32ef003d",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.388/auroras-neoforge-mc26.2-1.6.2.jar",
+            "path": "mods/auroras-neoforge-mc26.2-1.6.2.jar"
+          }
+        },
+        {
+          "id": "overworld.json",
+          "name": "overworld.json",
+          "type": "File",
+          "artifact": {
+            "size": 1589,
+            "MD5": "01746b90c5b51f98303c549c9a2b664f",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/snow-village-v1.0.388/overworld.json",
+            "path": "config/auroras/overworld.json"
           }
         }
       ]
