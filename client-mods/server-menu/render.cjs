@@ -100,20 +100,50 @@ async function draw({name,icon,first}) {
             save(id+state)
         }
     }
-    start(148,48)
-    for(const [i,text] of ['서버에 연결하는 중…','리소스팩 준비 중…','리소스팩 적용 중…','리소스팩 다운로드 중…'].entries())
-        label(text,74,i*12+5.6,10,550,gray)
+    start(296,80)
+    const stages=['서버에 연결하는 중','리소스팩 준비 중','리소스팩 적용 중','리소스팩 다운로드 중','지형 불러오는 중']
+    const glyphs=[
+        ['1111111111','1000000101','1111111111','0000000000','1111111111','1000000101','1111111111','0000110000','0011111100'],
+        ['0001111000','0110000110','1110000111','1111111111','1000110001','1000110001','1000000001','1000000001','1111111111'],
+        ['0000110000','0011111100','1111111111','0011111100','0000110000','0110000110','0011111100','1100110011','0011111100','0000110000'],
+        ['0000110000','0000110000','0000110000','0100110010','0011111100','0001111000','0000110000','1000000001','1111111111'],
+        ['0000000100','0000001110','0011001111','0111101111','1111111111','1111111111','1111111111','1111111111','1111111111']
+    ]
+    for(const [i,text] of stages.entries()){
+        g.font='650 9.5px Alice'
+        const w=g.measureText(text).width
+        for(const centered of [false,true]){
+            const left=centered?148+Math.round((148-w-15)/2):1
+            const y=16*i+8
+            glyphs[i].forEach((line,r)=>[...line].forEach((v,c)=>{
+                if(v==='1') box(left+c,y-5+r,1,1,i===4 && r>5?'#719cdc':blue)
+            }))
+            label(text,left+15+w/2,y,9.5,650,'#354d70',102)
+        }
+    }
     save('loading')
     start(400,154)
-    for(let i=0;i<=100;i++) label(i+'%',20+i%10*40,7+Math.floor(i/10)*14,10,730,blue)
+    for(let i=0;i<=100;i++){
+        g.font='760 10px Alice'
+        const w=g.measureText(i+'%').width
+        label(i+'%',39-w/2+i%10*40,7+Math.floor(i/10)*14,10,760,blue)
+    }
     save('percent')
-    // Match the launcher progress track and fill, with space between filtered rows.
-    start(132,16)
-    for(const [row,color] of ['#e4eefc','#245ba8'].entries()){
-        g.fillStyle=color
-        g.beginPath()
-        g.roundRect(0,1+row*8,132,6,3)
-        g.fill()
+    start(148,40)
+    for(const [i,colors] of [['#cddcf0','#e3edfa','#e3edfa'],['#4e9dff','#347ce8','#225bb8']].entries()){
+        const y=1+i*10
+        const fill=g.createLinearGradient(0,y,0,y+8)
+        colors.forEach((color,j)=>fill.addColorStop(j/2,color))
+        g.fillStyle=fill
+        g.beginPath();g.roundRect(0,y,148,8,4);g.fill()
+    }
+    for(const [i,w] of [79,49].entries()){
+        const y=21+i*10
+        const shine=g.createLinearGradient(0,0,w,0)
+        const colors=i?['#ffffff00','#adf0ff66','#ffffff00']:['#3b89f400','#387fe7','#205bb6','#51a7ff','#51a7ff00']
+        colors.forEach((color,j)=>shine.addColorStop(j/(colors.length-1),color))
+        g.fillStyle=shine
+        g.beginPath();g.roundRect(0,y+.75,w,6.5,3.25);g.fill()
     }
     save('progress')
     start(148,60)

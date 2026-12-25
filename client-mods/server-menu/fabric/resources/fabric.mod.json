@@ -1,1 +1,1 @@
-{"schemaVersion":1,"id":"alicemenu","version":"1.3.3","name":"Alice Server Menu","environment":"client","mixins":["alicemenu.mixins.json","alicemenu.common.json"],"depends":{"minecraft":"26.3","fabricloader":">=0.19.5","java":">=25"}}
+{"schemaVersion":1,"id":"alicemenu","version":"1.3.4","name":"Alice Server Menu","environment":"client","mixins":["alicemenu.mixins.json","alicemenu.common.json"],"depends":{"minecraft":"26.3","fabricloader":">=0.19.5","java":">=25"}}

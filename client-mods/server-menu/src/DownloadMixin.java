@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.gui.screens.ConnectScreen;
-import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +19,7 @@ abstract class DownloadMixin {
         if (!PackProgress.downloading()) return;
         var gui = Minecraft.getInstance().gui;
         if (gui.overlay() != null || gui.screen() instanceof ConnectScreen) return;
-        if (gui.screen() == null || gui.screen() instanceof LevelLoadingScreen) {
+        if (gui.screen() == null) {
             Lobby.drawPack(g, 0, 0, 0, 3, PackProgress.progress());
         }
     }

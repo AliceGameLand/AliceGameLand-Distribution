@@ -7,6 +7,7 @@ import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
@@ -146,39 +147,83 @@ public final class Lobby extends Screen {
 
     public static void drawPack(GuiGraphicsExtractor g, int mx, int my, float dt, int stage, float progress) {
         var screen = Minecraft.getInstance().gui.screen();
-        if (screen instanceof ConnectScreen) screen.extractBackground(g, mx, my, dt);
+        if (screen instanceof ConnectScreen || screen instanceof LevelLoadingScreen) screen.extractBackground(g, mx, my, dt);
         else g.fillGradient(0, 0, g.guiWidth(), g.guiHeight(), 0xFF152339, 0xFF09111D);
         g.nextStratum();
         drawProgress(g, stage, progress, false, false);
     }
 
-    private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
-        int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
-        int percent = fraction < 0 ? -1 : Math.clamp((int)(fraction * 100), 0, 100);
-        g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
-        g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, stage * 12, 148, 12, 148, 48);
-        drawBar(g, x + 26, y + 121, fraction);
-        if (!cancel) {
-            if (percent >= 0) {
-                g.blit(RenderPipelines.GUI_TEXTURED, PERCENT, x + 72, y + 146,
-                    (percent % 10) * 40, (percent / 10) * 14, 40, 14, 400, 154);
-            }
-            return;
-        }
-        g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL, x + 18, y + 143, 0, 0, 148, 22, 148, 22);
+    public static void drawTerrain(GuiGraphicsExtractor g, float progress) {
+        // A late resource pack takes priority without drawing a second card over terrain.
+        if (PackProgress.downloading()) drawProgress(g, 3, PackProgress.progress(), false, false);
+        else if (PackSession.stage == 2) drawProgress(g, 2, -1, false, false);
+        else drawProgress(g, 4, progress, false, false);
     }
 
-    // Keep both ends rounded by sampling the two ends of the same full-width texture.
-    private static void drawBar(GuiGraphicsExtractor g, int x, int y, float fraction) {
-        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, x, y, 0, 1, 132, 6, 132, 16);
+    private static int previousStage = -1;
+    private static long lastFrame;
+    private static float displayed = -1;
+
+    // Frame-rate independent smoothing. Do not carry progress across requests or stages.
+    private static float interpolate(int stage, float target, long now) {
+        long elapsed = now - lastFrame;
+        if (stage != previousStage || elapsed > 500 || target < 0 || displayed < 0 || target < displayed || target >= 1) {
+            displayed = target;
+        } else {
+            displayed = Math.max(target - 0.05f, displayed + (target - displayed) * (float) -Math.expm1(-elapsed / 95.0));
+        }
+        previousStage = stage;
+        lastFrame = now;
+        return displayed;
+    }
+
+    private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
+        int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
+        long now = Util.getMillis();
+        boolean known = Float.isFinite(fraction) && fraction >= 0;
+        float value = interpolate(stage, known ? Math.min(fraction, 1) : -1, now);
+        int top = y + (cancel ? 101 : 109);
+        if (cancel) {
+            g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
+        } else {
+            // Trim the unused button row without shifting the server icon or title.
+            g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 144, 184, 184);
+            g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y + 144, 0, 166, 184, 18, 184, 184);
+        }
+        g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, top, known ? 0 : 148, stage * 16, 148, 16, 296, 80);
+        if (known) {
+            int percent = (int) (value * 100);
+            g.blit(RenderPipelines.GUI_TEXTURED, PERCENT, x + 126, top + 1,
+                (percent % 10) * 40, (percent / 10) * 14, 40, 14, 400, 154);
+        }
+        drawBar(g, x + 18, top + 21, value, now);
+        if (cancel) g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL,
+            x + 18, y + 143, 0, 0, 148, 22, 148, 22);
+    }
+
+    private static void drawBar(GuiGraphicsExtractor g, int x, int y, float fraction, long now) {
+        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, x, y, 0, 1, 148, 8, 148, 40);
         if (fraction == 0) return;
-        int width = fraction < 0 ? 38 : Math.clamp(Math.round(132 * fraction), 1, 132);
-        float offset = fraction < 0 ? (float) (47 * (1 - Math.cos(Util.getMillis() * Math.PI / 900))) : 0;
+        // Work in quarter GUI units for smooth motion even at high GUI scale.
+        boolean waiting = fraction < 0;
+        float cycle = now % 1750L / 1750f;
+        int width = waiting ? 592 : Math.clamp(Math.round(592 * fraction), 1, 592);
         g.pose().pushMatrix();
-        g.pose().translate(x + offset, y);
-        int cap = Math.min(3, width / 2);
-        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 9, width - cap, 6, 132, 16);
-        if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 132 - cap, 9, cap, 6, 132, 16);
+        g.pose().translate(x, y);
+        g.pose().scale(0.25f, 0.25f);
+        if (!waiting) {
+            int cap = Math.min(16, width / 2);
+            g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 44, width - cap, 32, 592, 160);
+            if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 592 - cap, 44, cap, 32, 592, 160);
+        }
+        // Ease the reflection in and out at each end instead of clipping it at the cap.
+        int span = waiting ? 316 : 196;
+        float shine = Math.min(span, width - 18) * (float) Math.sin(Math.PI * cycle);
+        if (shine > 1) {
+            g.pose().translate(9 + (width - 18 - shine) * cycle, 3);
+            g.pose().scale(shine / span, 1);
+            g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, waiting ? 87 : 127, span, 26, 592, 160);
+        }
         g.pose().popMatrix();
     }
 
