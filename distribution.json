@@ -1,5 +1,5 @@
 {
-  "version": "1.0.407",
+  "version": "1.0.408",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -14,7 +14,7 @@
         "largeImageText": "버컴퍼니 다이아몬드 대결",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-v1.0.1/diamond.png"
       },
-      "version": "1.0.47",
+      "version": "1.0.48",
       "address": "alicehiyam-oracle.dreamcraft.kr",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -27,7 +27,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -693,9 +693,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 284448,
-            "MD5": "f73931aeacd9bc0dc34745f9cb8ab58a",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceDiamond-26.2-menu.jar",
+            "size": 185634,
+            "MD5": "9f5e10e8fc96d0f549392cdc235b9039",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceDiamond-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -711,7 +711,7 @@
         "largeImageText": "버컴퍼니 미니게임",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-branding-v1.0.48/minigames.png"
       },
-      "version": "2.0.2",
+      "version": "2.0.3",
       "address": "alicehiyam.dreamcraft.kr:25567",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -724,7 +724,7 @@
         }
       },
       "mainServer": true,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -1409,9 +1409,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 298569,
-            "MD5": "2fdd0e54959c5c7fd751894b62faaa84",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceVrMinigames-26.2-menu.jar",
+            "size": 185383,
+            "MD5": "77184bfd7fd287b8ac650609664fbad1",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceVrMinigames-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -1422,7 +1422,7 @@
       "name": "버컴퍼니 PvP 연습",
       "description": "Minecraft 26.3 · Fabric",
       "icon": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/burcompany-branding-v2/burcompany-pvp.png",
-      "version": "1.2.21",
+      "version": "1.2.22",
       "address": "alicehiyam-oracle.dreamcraft.kr",
       "minecraftVersion": "26.3",
       "javaOptions": {
@@ -1435,7 +1435,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "discord": {
         "shortId": "버컴퍼니 PvP 연습",
         "largeImageText": "버컴퍼니 PvP 연습",
@@ -1702,9 +1702,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 215017,
-            "MD5": "b248edbbb13f38884b17e06de454457c",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/BurcomPvP-26.3-menu.jar",
+            "size": 182742,
+            "MD5": "82d4f899cc634c0f9039ab21394ed7c2",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/BurcomPvP-26.3-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -1720,7 +1720,7 @@
         "largeImageText": "혜안져스 미니게임2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/hyean-minigames-2-v1.0.0/hyean-minigames-2.png"
       },
-      "version": "1.0.15",
+      "version": "1.0.16",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -1733,7 +1733,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -2409,9 +2409,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 197804,
-            "MD5": "caac1c1a0c89ce41942e7ecf2c14bb5b",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceTailTag-26.2-menu.jar",
+            "size": 172150,
+            "MD5": "092f1acd65084a43dde1d9c2ef2ab201",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceTailTag-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -2427,7 +2427,7 @@
         "largeImageText": "혜안져스 미니게임",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/client-v1.0.0/server-icon.png"
       },
-      "version": "1.0.15",
+      "version": "1.0.16",
       "address": "alicehiyam-oracle.dreamcraft.kr",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -2440,7 +2440,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.59:installer",
@@ -3324,9 +3324,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 1497827,
-            "MD5": "3b9fa7874a0b62a0db76f2a36d7d960e",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceGameLand-26.2-menu.jar",
+            "size": 208010,
+            "MD5": "72c308fda9b3c948d3a860b619c86546",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceGameLand-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -3342,7 +3342,7 @@
         "largeImageText": "혜안져스 크라임씬",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-v1.0.1/crime-scene.png"
       },
-      "version": "1.2.12",
+      "version": "1.2.13",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -3355,7 +3355,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -4394,9 +4394,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 311113,
-            "MD5": "4d485f4280543c263dd0c3eb5f9674c9",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceCrimeScene-26.2-menu.jar",
+            "size": 196722,
+            "MD5": "5e366e6e0c31bd267735e79d895235c8",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceCrimeScene-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -4412,7 +4412,7 @@
         "largeImageText": "혜안져스 크라임씬2",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/crime-scene2-mods-icon-v1.0.273/crime-scene2.png"
       },
-      "version": "1.0.16",
+      "version": "1.0.17",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -4425,7 +4425,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -5232,9 +5232,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 330239,
-            "MD5": "7c7455c6279288c3755f7b4af0318f25",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceCrimeScene2-26.2-menu.jar",
+            "size": 204228,
+            "MD5": "6542e32761d95effc808d045775d7aeb",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceCrimeScene2-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -5250,7 +5250,7 @@
         "largeImageText": "혜안져스 미메시스",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/mimesis-v1.0.405/mimesis.png"
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5263,7 +5263,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -6092,9 +6092,9 @@
           "name": "AliceMimesisMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 245821,
-            "MD5": "fbca37caec8101997bf1f1ee7cc4ca8b",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceMimesis-26.2-menu.jar",
+            "size": 204923,
+            "MD5": "7e6531a63860e6d70e5f69b2be3272b2",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceMimesis-26.2-menu.jar",
             "path": "mods/AliceMimesisMenu.jar"
           }
         }
@@ -6104,7 +6104,7 @@
       "id": "AliceSnowVillage-26.2",
       "name": "눈내린마을",
       "description": "NorthTrack 겨울 마을",
-      "version": "1.0.130",
+      "version": "1.0.131",
       "address": "1c27738ff5904e02f908e701f743b933a97ce4e4c0f32bf4820e826a475d27a.dreamcraft.kr",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -6117,7 +6117,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -6867,9 +6867,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 196723,
-            "MD5": "3a164224232ee33816e1229b1da16afb",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.407/AliceSnowVillage-26.2-menu.jar",
+            "size": 215437,
+            "MD5": "d74d27abb177a3993ff54eb4139c99e0",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.408/AliceSnowVillage-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
