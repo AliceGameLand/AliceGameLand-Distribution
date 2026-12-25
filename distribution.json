@@ -1,5 +1,5 @@
 {
-  "version": "1.0.405",
+  "version": "1.0.406",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5173,7 +5173,7 @@
         "largeImageText": "혜안져스 미메시스",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/mimesis-v1.0.405/mimesis.png"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -5186,7 +5186,7 @@
         }
       },
       "mainServer": false,
-      "autoconnect": true,
+      "autoconnect": false,
       "modules": [
         {
           "id": "net.neoforged:neoforge:26.2.0.60:installer",
@@ -6008,6 +6008,17 @@
             "MD5": "2a18a77d6e366345ea69d4f226e041c1",
             "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QqZ4grre/plasmovoice-neoforge-26.2-2.1.17.jar",
             "path": "mods/plasmovoice-neoforge-26.2-2.1.17.jar"
+          }
+        },
+        {
+          "id": "AliceMimesisMenu.jar",
+          "name": "AliceMimesisMenu.jar",
+          "type": "File",
+          "artifact": {
+            "size": 245042,
+            "MD5": "0828f352c7df45e6b3876790ad253406",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/mimesis-v1.0.406/AliceMimesisMenu.jar",
+            "path": "mods/AliceMimesisMenu.jar"
           }
         }
       ]
