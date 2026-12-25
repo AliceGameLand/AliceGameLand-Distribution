@@ -4,9 +4,9 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="alicemenu"
-version="1.0.0"
-displayName="Alice Mimesis Menu"
-description="미메시스 전용 시작 화면"
+version="1.1.0"
+displayName="Alice Server Menu"
+description="서버 전용 시작 화면"
 [[dependencies.alicemenu]]
 modId="minecraft"
 type="required"
