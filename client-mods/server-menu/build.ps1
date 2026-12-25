@@ -4,13 +4,18 @@ $lib = Join-Path $Common libraries
 $version = '26.2.0.60'
 $patched = "$lib\net\neoforged\minecraft-client-patched\$version\minecraft-client-patched-$version.jar"
 $neo = "$lib\net\neoforged\neoforge\$version\neoforge-$version-universal.jar"
-$dependencies = Get-ChildItem $lib -Filter *.jar -Recurse | Where-Object { $_.Name -match '^(sponge-mixin-0.17.4|asm-|mergetool-|loader-11|bus-8|joml-|authlib-|brigadier-|guava-|slf4j-api-|gson-|datafixerupper-|fastutil-|commons-lang3-|annotations-|jspecify-|netty-|logging-|lwjgl-)' }
+$dependencies = Get-ChildItem $lib -Filter *.jar -Recurse | Where-Object { $_.Name -match '^(asm-|mergetool-|loader-11|bus-8|joml-|authlib-|brigadier-|guava-|slf4j-api-|gson-|datafixerupper-|fastutil-|commons-lang3-|annotations-|jspecify-|netty-|logging-|lwjgl-)' }
 $servers = (Get-Content "$PSScriptRoot/../../distribution.json" -Raw -Encoding UTF8 | ConvertFrom-Json).servers
 $work = New-Item -ItemType Directory "$PSScriptRoot/build/$([guid]::NewGuid())"
 foreach ($platform in 'neo','fabric') {
     $classes = New-Item -ItemType Directory "$work/$platform"
     $base = if ($platform -eq 'neo') { @($patched, $neo) } else { @("$Common/versions/26.3/26.3.jar") }
-    $cp = (@($base) + $dependencies.FullName) -join ';'
+    # Redirect.at is a single annotation in 0.17.3 and an array in 0.17.4.
+    # Compile against the exact runtime for each loader to avoid MixinExtras startup failures.
+    $mixinVersion = if ($platform -eq 'neo') { '0.17.3+mixin.0.8.7' } else { '0.17.4+mixin.0.8.7' }
+    $mixin = Join-Path $lib "net/fabricmc/sponge-mixin/$mixinVersion/sponge-mixin-$mixinVersion.jar"
+    if (!(Test-Path -LiteralPath $mixin)) { throw "Missing Mixin runtime: $mixin" }
+    $cp = (@($base) + $mixin + $dependencies.FullName) -join ';'
     $sources = @((Get-ChildItem "$PSScriptRoot/$platform/*.java").FullName)
     $sources += (Get-ChildItem "$PSScriptRoot/src/*.java").FullName
     javac --release 25 -encoding UTF-8 -proc:none -cp $cp -d $classes.FullName @sources
