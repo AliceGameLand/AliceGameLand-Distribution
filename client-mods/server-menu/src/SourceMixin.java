@@ -3,6 +3,11 @@ package kr.dreamcraft.menu.connection;
 import java.net.URL;
 import java.util.UUID;
 import kr.dreamcraft.menu.PackSession;
+import kr.dreamcraft.menu.PackProgress;
+import net.minecraft.client.resources.server.PackReloadConfig;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.util.HttpUtil;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.client.resources.server.DownloadedPackSource;
 import net.minecraft.client.resources.server.PackLoadFeedback;
 import net.minecraft.client.resources.server.ServerPackManager;
@@ -13,7 +18,19 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(DownloadedPackSource.class)
-abstract class SourceMixin {
+abstract class SourceMixin implements PackProgress.Source {
+    @Shadow private PackReloadConfig.Callbacks pendingReload;
+    @Shadow private PackSource packType;
+
+    @Override public boolean aliceApplyingServerPack() {
+        return packType == PackSource.SERVER && pendingReload != null && !pendingReload.packsToLoad().isEmpty();
+    }
+
+    @Inject(method = "createDownloadNotifier", at = @At("RETURN"), cancellable = true)
+    private void aliceNotifier(int count, CallbackInfoReturnable<HttpUtil.DownloadProgressListener> cir) {
+        if (packType == PackSource.SERVER) cir.setReturnValue(new PackProgress(cir.getReturnValue()));
+    }
+
     @Shadow @Final private ServerPackManager manager;
     @Shadow private PackLoadFeedback packFeedback;
 

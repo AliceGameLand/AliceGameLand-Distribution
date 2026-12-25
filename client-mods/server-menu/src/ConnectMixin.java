@@ -11,7 +11,6 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.TransferState;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -70,8 +69,6 @@ abstract class ConnectMixin extends Screen {
         if (aliceCancel == null) return;
         ci.cancel();
         g.nextStratum();
-        int step = (int)(Util.getMillis() / 70 % 28);
-        Lobby.drawLoading(g, (width - 184) / 2, (height - 184) / 2,
-            aliceCancel.isHoveredOrFocused(), 14 - Math.abs(step - 14));
+        Lobby.drawLoading(g, aliceCancel.isHoveredOrFocused());
     }
 }

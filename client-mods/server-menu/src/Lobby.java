@@ -2,6 +2,8 @@ package kr.dreamcraft.menu;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -135,9 +137,26 @@ public final class Lobby extends Screen {
     private static final Identifier CANCEL = texture("cancel");
     private static final Identifier CANCEL_HOVER = texture("cancel_hover");
 
-    public static void drawLoading(GuiGraphicsExtractor g, int x, int y, boolean hover, int head) {
+    private static final Identifier PERCENT = texture("percent");
+
+    public static void drawLoading(GuiGraphicsExtractor g, boolean hover) {
+        drawProgress(g, PackProgress.downloading() ? 3 : PackSession.stage, PackProgress.progress(), true, hover);
+    }
+
+    public static void drawPack(GuiGraphicsExtractor g, int mx, int my, float dt, int stage, float progress) {
+        var screen = Minecraft.getInstance().gui.screen();
+        if (screen instanceof ConnectScreen) screen.extractBackground(g, mx, my, dt);
+        else g.fillGradient(0, 0, g.guiWidth(), g.guiHeight(), 0xFF152339, 0xFF09111D);
+        g.nextStratum();
+        drawProgress(g, stage, progress, false, false);
+    }
+
+    private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
+        int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
+        int head = 14 - Math.abs((int)(Util.getMillis() / 70 % 28) - 14);
+        int percent = fraction < 0 ? -1 : Math.clamp((int)(fraction * 100), 0, 100);
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
-        g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, PackSession.stage * 12, 148, 12, 148, 36);
+        g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, stage * 12, 148, 12, 148, 48);
         for (int i = 0; i < 15; i++) {
             int left = x + 26 + i * 9;
             int color = switch (Math.abs(i - head)) {
@@ -146,7 +165,15 @@ public final class Lobby extends Screen {
                 case 2 -> 0xFF9CBADE;
                 default -> 0xFFDCE4EF;
             };
+            if (percent >= 0) color = i * 100 < percent * 15 ? 0xFF285FB2 : 0xFFDCE4EF;
             g.fill(left, y + 121, left + 6, y + 127, color);
+        }
+        if (!cancel) {
+            if (percent >= 0) {
+                g.blit(RenderPipelines.GUI_TEXTURED, PERCENT, x + 72, y + 146,
+                    (percent % 10) * 40, (percent / 10) * 14, 40, 14, 400, 154);
+            }
+            return;
         }
         g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL, x + 18, y + 143, 0, 0, 148, 22, 148, 22);
     }

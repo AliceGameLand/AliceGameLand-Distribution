@@ -100,10 +100,13 @@ async function draw({name,icon,first}) {
             save(id+state)
         }
     }
-    start(148,36)
-    for(const [i,text] of ['서버에 연결하는 중…','리소스팩 준비 중…','리소스팩 적용 중…'].entries())
+    start(148,48)
+    for(const [i,text] of ['서버에 연결하는 중…','리소스팩 준비 중…','리소스팩 적용 중…','리소스팩 다운로드 중…'].entries())
         label(text,74,i*12+5.6,10,550,gray)
     save('loading')
+    start(400,154)
+    for(let i=0;i<=100;i++) label(i+'%',20+i%10*40,7+Math.floor(i/10)*14,10,730,blue)
+    save('percent')
     start(148,60)
     for(const [i,text] of ['서버 확인 중…','서버 상태 확인 불가','멀티플레이 권한 확인 필요'].entries()){
         const y=i*12
