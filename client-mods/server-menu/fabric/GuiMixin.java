@@ -14,7 +14,8 @@ abstract class GuiMixin {
     // With no world, vanilla also turns a null screen into the title screen.
     @ModifyVariable(method = "setScreen", at = @At("HEAD"), argsOnly = true, index = 1)
     private Screen aliceMenu(Screen next) {
-        if (next instanceof TitleScreen || (next == null && Minecraft.getInstance().level == null)) {
+        if (next instanceof TitleScreen || next instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+                || (next == null && Minecraft.getInstance().level == null)) {
             return new Lobby();
         }
         return next;

@@ -40,98 +40,79 @@ async function draw({name,icon,first}) {
         g.imageSmoothingQuality='high'
     }
     function save(id) { files[id]=g.canvas.toDataURL() }
-    function box(x,y,w,h,r,color) {
-        g.fillStyle=color; g.beginPath(); g.roundRect(x,y,w,h,r); g.fill()
+    const ink='#203450', blue='#285fb2', gray='#536882'
+    function box(x,y,w,h,color) {
+        g.fillStyle=color
+        g.fillRect(x,y,w,h)
     }
-    function gradient(y,h,a,b) {
-        const v=g.createLinearGradient(0,y,0,y+h)
-        v.addColorStop(0,a); v.addColorStop(1,b); return v
+    function panel(x,y,w,h,color) {
+        for(let i=0;i<3;i++) {
+            const inset=i===0?3:1
+            for(const row of [i,h-i-1]) box(x+inset,y+row,w-inset*2,1,color)
+        }
+        box(x,y+3,w,h-6,color)
     }
-    function label(s,x,y,size,weight,color,spacing=0) {
+    function label(str,x,y,size,weight,color,maxWidth=153) {
         g.font=weight+' '+size+'px Alice'
-        g.letterSpacing=spacing+'px'
-        g.textAlign='center'; g.fillStyle=color
-        const metrics=g.measureText(s)
-        g.fillText(s,x,y+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2)
+        g.textAlign='center'
+        g.fillStyle=color
+        const m=g.measureText(str)
+        g.fillText(str,x,Math.round((y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)*4)/4,maxWidth)
     }
-    const image = new Image()
+    const image=new Image()
     image.src='data:image/png;base64,'+icon
     await image.decode()
     start(184,184)
-    g.shadowColor='#05183166';g.shadowOffsetY=11;g.shadowBlur=23
-    box(8,26,168,149,9,'#fff')
-    g.shadowColor='transparent'
-    g.save()
-    box(8,25,168,149,9,'#fcfdff');g.clip()
-    box(8,25,168,109,0,gradient(25,40,'#cde6ff','#fcfdff'))
-    // Three ridges and stepped clouds keep the header legible at low GUI scales.
-    for(const side of [0,1]){
-        g.save()
-        if(side){g.translate(184,3);g.scale(-1,1)}
-        for(const [x,y,w] of [[14,37,19],[34,31,13],[53,42,8]]){
-            box(x,y,w,1.8,0,'#ffffffb0');box(x+w*.25,y-2,w*.48,2,0,'#ffffffb0')
-        }
-        for(let layer=0;layer<3;layer++){
-            for(let i=0;i<38;i++){
-                const top=43+layer*5+Math.floor(i*.48+4*Math.sin(i*.33+layer*2+side))*1.4
-                box(8+i*2,top,2,30,0,['#b4d4f5','#93bee9','#77aade'][layer])
-            }
-        }
-        for(const [x,y,h] of [[10,47,13],[19,50,9],[26,52,12],[40,55,8],[47,53,6]]){
-            for(let j=0;j<h;j++) {
-                const r=Math.floor(j*.36)
-                box(x-r,y+j,2*r+1,1,0,'#6399d3')
-            }
-        }
-        g.restore()
-    }
-    box(8,42,168,25,0,gradient(42,23,'#fcfdff00','#fcfdff'))
-    box(8,66,168,95,0,'#fcfdff')
-    g.restore()
-    g.shadowColor='#18376540'; g.shadowOffsetY=6;g.shadowBlur=10
-    g.drawImage(image,67,4,50,50)
-    g.shadowColor='transparent'
+    panel(4,39,176,143,'#13233855')
+    panel(4,35,176,143,'#fffcf2fa')
+    g.drawImage(image,65,2,54,54)
     const group=name.includes(' ')?name.split(' ')[0]:''
     const title=name.slice(group.length).trim()
-    if(group) label(group,92,61.5,7,730,'#376bc3',.55)
-    label(title,92,group?77:73,16,820,'#162a47',-.45)
+    if(group) label(group,92,66.6,10,730,blue)
+    label(title,92,group?85.2:79.2,20,820,ink)
     save('card')
-    if(!first)return files
-    for(const id of ['join','settings','quit']){
+    if(!first) return files
+
+    for(const id of ['join','settings','quit','cancel']){
         for(const state of ['','_hover','_disabled']){
             if(id!=='join' && state==='_disabled') continue
-            const main=id==='join', hot=state==='_hover', disabled=state==='_disabled'
-            const w=main?140:67,h=main?24:20
-            start(w,h)
+            const main=id==='join',hot=state==='_hover',cancel=id==='cancel'
+            const w=main||cancel?148:71,h=main||cancel?22:18
+            start(w,main?24:h)
+            if(main) panel(0,2,w,h,'#153b72')
+            panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):(hot?'#d2e1f6':'#e8edf3'))
             if(main){
-                box(0,1,w,h-1,5,disabled?'#99a6b8':'#174ebc')
-                box(0,0,w,h-1.5,5,gradient(0,h,disabled?'#b2bdcc':hot?'#538ffa':'#4083fa',disabled?'#96a3b4':hot?'#306ef3':'#2463df'))
-            } else box(0,0,w,h,4.5,hot?'#dceaff':'#edf2fa')
-            const c=main?'#fff':'#324965'
-            label(main?'서버 접속':id==='settings'?'설정':'게임 종료',main?64:39,main?11.25:10,main?9:7.5,690,c,-.1)
-            g.strokeStyle=c;g.lineWidth=.85;g.lineCap='round';g.lineJoin='round'
-            g.translate(main?90:id==='settings'?21:13,main?11.25:10)
-            if(main) g.stroke(new Path2D('M-3 0H3 M0 -3L3 0L0 3'))
-            else if(id==='settings'){
-                g.stroke(new Path2D('M-3 -2 H0 M2 -2 H3 M-3 2 H-2 M0 2 H3'))
-                for(const [x,y] of [[1,-2],[-1,2]]){g.beginPath();g.arc(x,y,1,0,Math.PI*2);g.stroke()}
+                label('서버 접속',68,11.6,11.8,690,'#fff',52)
+                box(101,11,8,1,'#fff')
+                for(let i=-3;i<=3;i++) box(108-Math.abs(i),11+i,1,1,'#fff')
+            } else if(cancel) {
+                label('접속 취소',74,11.6,10,690,ink)
+            } else if(id==='settings'){
+                label('설정',41,9.6,10,690,ink)
+                for(const i of [-2,2]){
+                    box(19,9+i,8,1,ink)
+                    box(19+(i<0?5:1),8+i,2,3,ink)
+                }
             } else {
-                g.beginPath();g.arc(0,.4,3,-.95,Math.PI+.95);g.stroke()
-                g.stroke(new Path2D('M0 -3.6V0'))
+                label('게임 종료',41,9.6,10,690,ink,46)
+                box(10,5,1,5,ink); box(7,7,1,5,ink); box(13,7,1,5,ink); box(8,12,5,1,ink)
             }
             save(id+state)
         }
     }
-    start(100,50)
-    for(const [i,s] of ['서버 확인 중','서버 상태 확인 불가','멀티플레이 권한 확인 필요'].entries()){
-        const y=i*10+5
-        const width=[32,51,70][i]
-        box(50-width/2-6,y-1.5,3,3,1.5,i?'#95a5b7':'#ecae37')
-        label(s,53,y,6.8,550,'#61748c')
+    start(148,36)
+    for(const [i,text] of ['서버에 연결하는 중…','리소스팩 준비 중…','리소스팩 적용 중…'].entries())
+        label(text,74,i*12+5.6,10,550,gray)
+    save('loading')
+    start(148,60)
+    for(const [i,text] of ['서버 확인 중…','서버 상태 확인 불가','멀티플레이 권한 확인 필요'].entries()){
+        const y=i*12
+        label(text,78.5,y+5.6,10,550,gray,132)
+        box(Math.round(69.5-g.measureText(text).width/2),y+3,5,5,i?'#8994a5':'#eeab28')
     }
-    for(let i=0;i<10;i++)label(String(i),i*5+2.5,35,7,650,'#46627b')
-    label('명 접속 중',15,45,6.8,570,'#536982')
-    box(32,43,4,4,2,'#20b881')
+    for(let i=0;i<10;i++) label(String(i),i*7+3.5,41.6,10,550,gray,6)
+    label('명 접속 중',21,53.6,10,550,gray,42)
+    box(45,51,5,5,'#22aa72')
     save('status')
     return files
 }

@@ -14,7 +14,7 @@ public final class Platform {
     }
 
     private static void opening(ScreenEvent.Opening event) {
-        if (event.getNewScreen() instanceof TitleScreen) event.setNewScreen(new Lobby());
+        if (event.getNewScreen() instanceof TitleScreen || event.getNewScreen() instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen) event.setNewScreen(new Lobby());
     }
 
     static Screen settings(Screen parent, net.minecraft.client.Options options) {

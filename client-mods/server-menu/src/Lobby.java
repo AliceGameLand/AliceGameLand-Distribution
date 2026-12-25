@@ -20,7 +20,7 @@ public final class Lobby extends Screen {
     private static final Identifier STATUS = texture("status");
     private static final String[] SERVER = readServer();
     private static final String NAME = SERVER[0];
-    private static final String ADDRESS = SERVER[1];
+    public static final String ADDRESS = SERVER[1];
     private ServerStatusPinger pinger;
     private ServerData status;
     private int ticks;
@@ -47,11 +47,11 @@ public final class Lobby extends Screen {
     @Override protected void init() {
         x = (width - 184) / 2;
         y = (height - 184) / 2;
-        addRenderableWidget(new Action(22, 111, 140, 24, "서버 접속", "join", b -> connect()))
+        addRenderableWidget(new Action(18, 120, 148, 24, "서버 접속", "join", b -> connect()))
             .active = minecraft.allowsMultiplayer();
-        addRenderableWidget(new Action(22, 141, 67, 20, "설정", "settings",
+        addRenderableWidget(new Action(18, 149, 71, 18, "설정", "settings",
             b -> minecraft.gui.setScreen(Platform.settings(this, minecraft.options))));
-        addRenderableWidget(new Action(95, 141, 67, 20, "게임 종료", "quit", b -> minecraft.stop()));
+        addRenderableWidget(new Action(95, 149, 71, 18, "게임 종료", "quit", b -> minecraft.stop()));
     }
 
     private void connect() {
@@ -113,22 +113,42 @@ public final class Lobby extends Screen {
 
     // The status atlas uses logical GUI units, with four texture pixels per unit.
     private void drawStatus(GuiGraphicsExtractor g) {
-        int top = y + 91;
+        int top = y + 99;
         if (!minecraft.allowsMultiplayer() || status == null || status.players == null) {
             boolean failed = ticks > 160 || (status != null && status.state() == ServerData.State.UNREACHABLE);
             int row = !minecraft.allowsMultiplayer() ? 2 : failed ? 1 : 0;
-            g.blit(RenderPipelines.GUI_TEXTURED, STATUS, x + 42, top, 0, row * 10, 100, 10, 100, 50);
+            g.blit(RenderPipelines.GUI_TEXTURED, STATUS, x + 18, top, 0, row * 12, 148, 12, 148, 60);
             return;
         }
         String players = Integer.toString(Math.max(0, status.players.online()));
-        int left = x + 92 - (38 + 5 * players.length()) / 2;
-        g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, 32, 40, 4, 10, 100, 50);
-        left += 8;
-        for (int i = 0; i < players.length(); i++, left += 5) {
+        int left = x + 92 - (51 + 7 * players.length()) / 2;
+        g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, 45, 48, 5, 12, 148, 60);
+        left += 9;
+        for (int i = 0; i < players.length(); i++, left += 7) {
             int digit = players.charAt(i) - '0';
-            g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, digit * 5, 30, 5, 10, 100, 50);
+            g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, digit * 7, 36, 7, 12, 148, 60);
         }
-        g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, 0, 40, 30, 10, 100, 50);
+        g.blit(RenderPipelines.GUI_TEXTURED, STATUS, left, top, 0, 48, 42, 12, 148, 60);
+    }
+
+    private static final Identifier LOADING = texture("loading");
+    private static final Identifier CANCEL = texture("cancel");
+    private static final Identifier CANCEL_HOVER = texture("cancel_hover");
+
+    public static void drawLoading(GuiGraphicsExtractor g, int x, int y, boolean hover, int head) {
+        g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
+        g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, PackSession.stage * 12, 148, 12, 148, 36);
+        for (int i = 0; i < 15; i++) {
+            int left = x + 26 + i * 9;
+            int color = switch (Math.abs(i - head)) {
+                case 0 -> 0xFF285FB2;
+                case 1 -> 0xFF6296D8;
+                case 2 -> 0xFF9CBADE;
+                default -> 0xFFDCE4EF;
+            };
+            g.fill(left, y + 121, left + 6, y + 127, color);
+        }
+        g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL, x + 18, y + 143, 0, 0, 148, 22, 148, 22);
     }
 
     private final class Action extends Button {

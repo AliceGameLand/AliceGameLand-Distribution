@@ -1,0 +1,3 @@
+36b65831-c87f-432d-a33a-e04dbc33197d
+177cf73a46623ba34b8b87daf6113356e34e7a0b
+https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/minigame2-system-v1.0.249/alice-minigame2-tail-orange.zip
