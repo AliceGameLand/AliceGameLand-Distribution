@@ -95,14 +95,14 @@ async function draw({name,icon,first}) {
                 }
             } else {
                 label('게임 종료',41,9.6,10,690,ink,46)
-                g.strokeStyle=hot?'#bd3946':ink
-                g.lineWidth=1.4
-                g.lineCap='round'
-                g.beginPath()
-                g.arc(12,10,3.85,-Math.PI*0.3,Math.PI*1.3)
-                g.moveTo(12,5)
-                g.lineTo(12,9.5)
-                g.stroke()
+                box(12,5,1,5,ink)
+                for(const side of [-1,1]){
+                    box(12+2*side,6,1,1,ink)
+                    box(12+3*side,7,1,1,ink)
+                    box(12+4*side,8,1,4,ink)
+                    box(12+3*side,12,1,1,ink)
+                }
+                box(10,13,5,1,ink)
             }
             save(id+state)
         }
