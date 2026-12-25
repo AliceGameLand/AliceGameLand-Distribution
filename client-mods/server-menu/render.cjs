@@ -78,31 +78,32 @@ async function draw({name,icon,first}) {
             if(id!=='join' && state==='_disabled') continue
             const main=id==='join',hot=state==='_hover',cancel=id==='cancel'
             const w=main||cancel?148:71,h=main||cancel?22:18
+            const foreground=hot?'#0d1724':ink
             start(w,main?24:h)
             if(main) panel(0,2,w,h,'#153b72')
-            panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):(hot?'#d2e1f6':'#e8edf3'))
+            panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):'#e8edf3')
             if(main){
                 label('서버 접속',68,11.6,11.8,690,'#fff',52)
                 box(101,11,8,1,'#fff')
                 for(let i=-3;i<=3;i++) box(108-Math.abs(i),11+i,1,1,'#fff')
             } else if(cancel) {
-                label('접속 취소',74,11.6,10,690,ink)
+                label('접속 취소',74,11.6,10,690,foreground)
             } else if(id==='settings'){
-                label('설정',41,9.6,10,690,ink)
+                label('설정',41,9.6,10,690,foreground)
                 for(const i of [-2,2]){
-                    box(19,9+i,8,1,ink)
-                    box(19+(i<0?5:1),8+i,2,3,ink)
+                    box(19,9+i,8,1,foreground)
+                    box(19+(i<0?5:1),8+i,2,3,foreground)
                 }
             } else {
-                label('게임 종료',41,9.6,10,690,ink,46)
-                box(12,5,1,5,ink)
+                label('게임 종료',41,9.6,10,690,foreground,46)
+                box(12,5,1,5,foreground)
                 for(const side of [-1,1]){
-                    box(12+2*side,6,1,1,ink)
-                    box(12+3*side,7,1,1,ink)
-                    box(12+4*side,8,1,4,ink)
-                    box(12+3*side,12,1,1,ink)
+                    box(12+2*side,6,1,1,foreground)
+                    box(12+3*side,7,1,1,foreground)
+                    box(12+4*side,8,1,4,foreground)
+                    box(12+3*side,12,1,1,foreground)
                 }
-                box(10,13,5,1,ink)
+                box(10,13,5,1,foreground)
             }
             save(id+state)
         }

@@ -108,7 +108,7 @@ public final class Lobby extends Screen {
         extractPanorama(g, dt);
         g.nextStratum();
         extractBlurredBackground(g);
-        g.fillGradient(0, 0, width, height, 0x10152945, 0x460D2035);
+        extractMenuBackground(g);
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
         drawStatus(g);
         super.extractRenderState(g, mx, my, dt);
@@ -148,7 +148,7 @@ public final class Lobby extends Screen {
     public static void drawPack(GuiGraphicsExtractor g, int mx, int my, float dt, int stage, float progress) {
         var screen = Minecraft.getInstance().gui.screen();
         if (screen instanceof ConnectScreen || screen instanceof LevelLoadingScreen) screen.extractBackground(g, mx, my, dt);
-        else g.fillGradient(0, 0, g.guiWidth(), g.guiHeight(), 0xFF152339, 0xFF09111D);
+        else g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xFF141414);
         g.nextStratum();
         drawProgress(g, stage, progress, false, false);
     }
