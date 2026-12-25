@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="alicemenu"
+version="1.0.0"
+displayName="Alice Mimesis Menu"
+description="미메시스 전용 시작 화면"
+[[dependencies.alicemenu]]
+modId="minecraft"
+type="required"
+versionRange="[26.2]"
+side="CLIENT"
