@@ -137,6 +137,7 @@ public final class Lobby extends Screen {
     private static final Identifier CANCEL = texture("cancel");
     private static final Identifier CANCEL_HOVER = texture("cancel_hover");
 
+    private static final Identifier PROGRESS = texture("progress");
     private static final Identifier PERCENT = texture("percent");
 
     public static void drawLoading(GuiGraphicsExtractor g, boolean hover) {
@@ -153,21 +154,10 @@ public final class Lobby extends Screen {
 
     private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
         int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
-        int head = 14 - Math.abs((int)(Util.getMillis() / 70 % 28) - 14);
         int percent = fraction < 0 ? -1 : Math.clamp((int)(fraction * 100), 0, 100);
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
         g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, stage * 12, 148, 12, 148, 48);
-        for (int i = 0; i < 15; i++) {
-            int left = x + 26 + i * 9;
-            int color = switch (Math.abs(i - head)) {
-                case 0 -> 0xFF285FB2;
-                case 1 -> 0xFF6296D8;
-                case 2 -> 0xFF9CBADE;
-                default -> 0xFFDCE4EF;
-            };
-            if (percent >= 0) color = i * 100 < percent * 15 ? 0xFF285FB2 : 0xFFDCE4EF;
-            g.fill(left, y + 121, left + 6, y + 127, color);
-        }
+        drawBar(g, x + 26, y + 121, fraction);
         if (!cancel) {
             if (percent >= 0) {
                 g.blit(RenderPipelines.GUI_TEXTURED, PERCENT, x + 72, y + 146,
@@ -176,6 +166,20 @@ public final class Lobby extends Screen {
             return;
         }
         g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL, x + 18, y + 143, 0, 0, 148, 22, 148, 22);
+    }
+
+    // Keep both ends rounded by sampling the two ends of the same full-width texture.
+    private static void drawBar(GuiGraphicsExtractor g, int x, int y, float fraction) {
+        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, x, y, 0, 1, 132, 6, 132, 16);
+        if (fraction == 0) return;
+        int width = fraction < 0 ? 38 : Math.clamp(Math.round(132 * fraction), 1, 132);
+        float offset = fraction < 0 ? (float) (47 * (1 - Math.cos(Util.getMillis() * Math.PI / 900))) : 0;
+        g.pose().pushMatrix();
+        g.pose().translate(x + offset, y);
+        int cap = Math.min(3, width / 2);
+        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 9, width - cap, 6, 132, 16);
+        if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 132 - cap, 9, cap, 6, 132, 16);
+        g.pose().popMatrix();
     }
 
     private final class Action extends Button {

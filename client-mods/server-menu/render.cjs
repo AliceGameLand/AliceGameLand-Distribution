@@ -107,6 +107,15 @@ async function draw({name,icon,first}) {
     start(400,154)
     for(let i=0;i<=100;i++) label(i+'%',20+i%10*40,7+Math.floor(i/10)*14,10,730,blue)
     save('percent')
+    // Match the launcher progress track and fill, with space between filtered rows.
+    start(132,16)
+    for(const [row,color] of ['#e4eefc','#245ba8'].entries()){
+        g.fillStyle=color
+        g.beginPath()
+        g.roundRect(0,1+row*8,132,6,3)
+        g.fill()
+    }
+    save('progress')
     start(148,60)
     for(const [i,text] of ['서버 확인 중…','서버 상태 확인 불가','멀티플레이 권한 확인 필요'].entries()){
         const y=i*12
