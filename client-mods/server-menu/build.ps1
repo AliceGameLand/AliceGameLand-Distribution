@@ -5,7 +5,6 @@ $version = '26.2.0.60'
 $patched = "$lib\net\neoforged\minecraft-client-patched\$version\minecraft-client-patched-$version.jar"
 $neo = "$lib\net\neoforged\neoforge\$version\neoforge-$version-universal.jar"
 $dependencies = Get-ChildItem $lib -Filter *.jar -Recurse | Where-Object { $_.Name -match '^(sponge-mixin-0.17.4|asm-|mergetool-|loader-11|bus-8|joml-|authlib-|brigadier-|guava-|slf4j-api-|gson-|datafixerupper-|fastutil-|commons-lang3-|annotations-|jspecify-|netty-|logging-|lwjgl-)' }
-$icons = Get-Content "$PSScriptRoot/icons.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $servers = (Get-Content "$PSScriptRoot/../../distribution.json" -Raw -Encoding UTF8 | ConvertFrom-Json).servers
 $work = New-Item -ItemType Directory "$PSScriptRoot/build/$([guid]::NewGuid())"
 foreach ($platform in 'neo','fabric') {
@@ -29,7 +28,11 @@ foreach ($server in $servers) {
         default { throw "Unsupported version for $id" }
     }
     $assets = New-Item -ItemType Directory -Force "$work/$id/assets/alicemenu/textures"
-    Copy-Item "$PSScriptRoot/icons/$($icons.$id)" "$assets/server.png"
+    Copy-Item "$PSScriptRoot/cards/$id.png" "$assets/card.png"
+    # Smooth the 4x menu artwork when Minecraft uses a lower GUI scale.
+    foreach ($png in @('card.png') + (Get-ChildItem "$PSScriptRoot/resources/assets/alicemenu/textures/*.png").Name) {
+        [IO.File]::WriteAllText("$assets/$png.mcmeta", '{"texture":{"blur":true,"clamp":true}}')
+    }
     $name = $server.name.Replace('다이아몬드 대결', '다이아 대결')
     [IO.File]::WriteAllLines("$work/$id/alice-server.txt", [string[]]@($name, $server.address))
     jar --create --file "$PSScriptRoot/build/$id-menu.jar" -C "$work/$platform" . -C "$PSScriptRoot/resources" . -C "$work/$id" .

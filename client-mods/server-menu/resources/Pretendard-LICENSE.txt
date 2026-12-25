@@ -1,11 +1,9 @@
-Copyright (c) 2017-2020, Eunbin Jeong (Dalgona.) <me@dalgona.dev>
-with Reserved Font Name NeoDunggeunmo.
-Copyright (c) 2019-2020, Sangmyeong Lee (EatChangmyeong) <dlaud5379@naver.com>,
-with Reserved Font Name McDunggeunmo.
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
