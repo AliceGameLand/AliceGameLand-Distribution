@@ -228,7 +228,7 @@ public final class Lobby extends Screen {
         private final Identifier hover;
         private final Identifier disabled;
         private MouseButtonEvent held;
-        private float lift;
+        private float pressOffset;
         private long lastDraw;
 
         Action(int dx, int dy, int w, int h, String text, String key, OnPress press) {
@@ -256,12 +256,11 @@ public final class Lobby extends Screen {
         @Override protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float dt) {
             Identifier image = !active ? disabled : isHoveredOrFocused() ? hover : normal;
             long now = System.nanoTime();
-            float target = active && isHoveredOrFocused() ? -1f : 0f;
-            if (held != null && isMouseOver(mx, my)) lift = 1f;
-            else if (lastDraw != 0) lift += (target - lift) * (float) -Math.expm1((lastDraw - now) / 65_000_000.0);
+            if (held != null && isMouseOver(mx, my)) pressOffset = 1f;
+            else if (lastDraw != 0) pressOffset *= (float) Math.exp((lastDraw - now) / 65_000_000.0);
             lastDraw = now;
             g.pose().pushMatrix();
-            g.pose().translate(0f, lift);
+            g.pose().translate(0f, pressOffset);
             g.blit(RenderPipelines.GUI_TEXTURED, image, getX(), getY(), 0, 0,
                 getWidth(), getHeight(), getWidth(), getHeight());
             g.pose().popMatrix();
