@@ -81,7 +81,7 @@ async function draw({name,icon,first}) {
             const foreground=hot?'#0d1724':ink
             start(w,main?24:h)
             if(main) panel(0,2,w,h,'#153b72')
-            panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):'#e8edf3')
+            panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):hot&&!cancel?'#cbd3de':'#e8edf3')
             if(main){
                 label('서버 접속',68,11.6,11.8,690,'#fff',52)
                 box(101,10.5,9,2,'#fff')
@@ -96,14 +96,13 @@ async function draw({name,icon,first}) {
                 }
             } else {
                 label('게임 종료',41,9.6,10,690,foreground,46)
-                box(11.75,4.5,1.5,5,foreground)
-                for(const side of [-1,1]){
-                    box(11.75+2.5*side,5.5,1.5,1.5,foreground)
-                    box(11.75+3.5*side,6.5,1.5,1.5,foreground)
-                    box(11.75+4*side,8,1.5,3.5,foreground)
-                    box(11.75+3*side,11.5,1.5,1.5,foreground)
+                // Sample a circular ring on a half-unit grid for symmetric pixel steps.
+                for(let y=0;y<20;y++) for(let x=0;x<20;x++){
+                    const dx=x-9.5,dy=y-9.5,r=Math.hypot(dx,dy)
+                    if(r>=7 && r<10 && (dy>=0 || Math.abs(dx)>=4))
+                        box(7.5+x/2,4+y/2,0.5,0.5,foreground)
                 }
-                box(10,12.5,5,1.5,foreground)
+                box(11.75,4,1.5,5,foreground)
             }
             save(id+state)
         }
