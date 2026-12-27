@@ -96,13 +96,21 @@ async function draw({name,icon,first}) {
                 }
             } else {
                 label('게임 종료',41,9.6,10,690,foreground,46)
-                // Sample a circular ring on a half-unit grid for symmetric pixel steps.
-                for(let y=0;y<20;y++) for(let x=0;x<20;x++){
-                    const dx=x-9.5,dy=y-9.5,r=Math.hypot(dx,dy)
-                    if(r>=7 && r<10 && (dy>=0 || Math.abs(dx)>=4))
-                        box(7.5+x/2,4+y/2,0.5,0.5,foreground)
-                }
-                box(11.75,4,1.5,5,foreground)
+                const power = [
+                    '....##....',
+                    '..#.##.#..',
+                    '.##.##.##.',
+                    '##..##..##',
+                    '##..##..##',
+                    '##......##',
+                    '##......##',
+                    '.##....##.',
+                    '..######..',
+                    '...####...'
+                ]
+                power.forEach((row,y)=>{
+                    for(let x=0;x<row.length;x++) if(row[x]==='#') box(7.5+x,4+y,1,1,foreground)
+                })
             }
             save(id+state)
         }
