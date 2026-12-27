@@ -1,5 +1,5 @@
 {
-  "version": "1.0.417",
+  "version": "1.0.418",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -693,9 +693,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 403077,
-            "MD5": "4fbe826a6b3060bebec694fc98a14b85",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceDiamond-26.2-menu.jar",
+            "size": 403771,
+            "MD5": "f494ffb82148cb20069f38fc393a6f77",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceDiamond-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -1409,9 +1409,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 403438,
-            "MD5": "5d87d6cfd53f465a38aea50c6d2ef523",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceVrMinigames-26.2-menu.jar",
+            "size": 404132,
+            "MD5": "2bceb4f28ffb9e576cd194b5f29dd582",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceVrMinigames-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -1702,9 +1702,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 395799,
-            "MD5": "e49194550129cc6ca9c724b7c3e121eb",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/BurcomPvP-26.3-menu.jar",
+            "size": 396494,
+            "MD5": "89dce8456e59ad35a9c0bbf484e3a01c",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/BurcomPvP-26.3-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -2409,9 +2409,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 390429,
-            "MD5": "1eea6e3361fe9687a270a1d38852b8c2",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceTailTag-26.2-menu.jar",
+            "size": 391123,
+            "MD5": "4a2b9fe6231228a418cf4bdc10c765f7",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceTailTag-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -3324,9 +3324,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 426291,
-            "MD5": "7da5b4a709684a6eee00b5d6431f763d",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceGameLand-26.2-menu.jar",
+            "size": 426985,
+            "MD5": "86d448ed15dfd4403732681ea5ea9b94",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceGameLand-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -4394,9 +4394,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 412772,
-            "MD5": "6e308dd6fb7e04d7fd70fcf22c690cfd",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceCrimeScene-26.2-menu.jar",
+            "size": 413466,
+            "MD5": "6155d62783c29c7caec643c22d6de826",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceCrimeScene-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -5232,9 +5232,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 422516,
-            "MD5": "0cc75344528d1f4f7521ced59f73f8ba",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceCrimeScene2-26.2-menu.jar",
+            "size": 423210,
+            "MD5": "5b357c5bf194bf35c86094251593c503",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceCrimeScene2-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
@@ -6092,9 +6092,9 @@
           "name": "AliceMimesisMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 421500,
-            "MD5": "11442239d26edc0589dad76b34af74a9",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceMimesis-26.2-menu.jar",
+            "size": 422194,
+            "MD5": "61627a6a44f2164bf0d6d0d6a6ba96f5",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceMimesis-26.2-menu.jar",
             "path": "mods/AliceMimesisMenu.jar"
           }
         }
@@ -6867,9 +6867,9 @@
           "name": "AliceServerMenu.jar",
           "type": "File",
           "artifact": {
-            "size": 434507,
-            "MD5": "ebade4dee0a319cd419c3e01de2e8326",
-            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.417/AliceSnowVillage-26.2-menu.jar",
+            "size": 435201,
+            "MD5": "133531179bb427b71a895547c82aa09e",
+            "url": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/server-menu-v1.0.418/AliceSnowVillage-26.2-menu.jar",
             "path": "mods/AliceServerMenu.jar"
           }
         }
