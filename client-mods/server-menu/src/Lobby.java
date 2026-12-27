@@ -3,7 +3,7 @@ package kr.dreamcraft.menu;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -108,7 +108,7 @@ public final class Lobby extends Screen {
         extractPanorama(g, dt);
         g.nextStratum();
         extractBlurredBackground(g);
-        extractMenuBackground(g);
+        g.fill(0, 0, width, height, 0x55000000);
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
         drawStatus(g);
         super.extractRenderState(g, mx, my, dt);
@@ -167,10 +167,13 @@ public final class Lobby extends Screen {
     // Frame-rate independent smoothing. Do not carry progress across requests or stages.
     private static float interpolate(int stage, float target, long now) {
         long elapsed = now - lastFrame;
-        if (stage != previousStage || elapsed > 500 || target < 0 || displayed < 0 || target < displayed || target >= 1) {
+        if (stage != previousStage || elapsed > 500_000_000L || target < 0 || displayed < 0 || target < displayed) {
             displayed = target;
         } else {
-            displayed = Math.max(target - 0.05f, displayed + (target - displayed) * (float) -Math.expm1(-elapsed / 95.0));
+            // Ease even large download callbacks without holding up the next screen.
+            double dt = Math.min(elapsed, 50_000_000L);
+            displayed += (target - displayed) * (float) -Math.expm1(-dt / 90_000_000.0);
+            if (target - displayed < 0.0005f) displayed = target;
         }
         previousStage = stage;
         lastFrame = now;
@@ -179,7 +182,7 @@ public final class Lobby extends Screen {
 
     private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
         int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
-        long now = Util.getMillis();
+        long now = System.nanoTime();
         fraction = interpolate(stage, Float.isFinite(fraction) ? Math.clamp(fraction, -1, 1) : -1, now);
         int percent = fraction < 0 ? -1 : (int)(fraction * 100);
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
@@ -200,18 +203,20 @@ public final class Lobby extends Screen {
         g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, x, y, 0, 1, 132, 6, 132, 16);
         if (fraction == 0) return;
         // Animate in texture pixels so high GUI scales do not magnify rounding steps.
-        int width = Math.clamp(Math.round(528 * fraction), 1, 528);
+        float pixels = 528 * fraction;
         float offset = 0;
         if (fraction < 0) {
-            double phase = now * Math.PI / 1050;
+            double phase = (now % 2_600_000_000L) * Math.PI / 1_300_000_000.0;
             double speed = Math.sin(phase);
-            width = 120 + (int)Math.round(76 * speed * speed);
-            offset = (float)((528 - width) * (1 - Math.cos(phase)) * 0.5);
+            pixels = 116 + (float)(68 * speed * speed);
+            offset = (float)((528 - pixels) * (1 - Math.cos(phase)) * 0.5);
         }
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(0.25f, 0.25f);
         g.pose().translate(offset, 0);
+        int width = Math.max(1, Math.round(pixels));
+        g.pose().scale(pixels / width, 1f);
         int cap = Math.min(12, width / 2);
         g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 36, width - cap, 24, 528, 64);
         if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 528 - cap, 36, cap, 24, 528, 64);
@@ -222,6 +227,9 @@ public final class Lobby extends Screen {
         private final Identifier normal;
         private final Identifier hover;
         private final Identifier disabled;
+        private MouseButtonEvent held;
+        private float lift;
+        private long lastDraw;
 
         Action(int dx, int dy, int w, int h, String text, String key, OnPress press) {
             super(Lobby.this.x + dx, Lobby.this.y + dy, w, h, Component.literal(text), press, DEFAULT_NARRATION);
@@ -230,10 +238,33 @@ public final class Lobby extends Screen {
             disabled = key.equals("join") ? texture("join_disabled") : normal;
         }
 
+        @Override public void onClick(MouseButtonEvent event, boolean twice) {
+            held = event;
+        }
+
+        @Override public void onRelease(MouseButtonEvent event) {
+            MouseButtonEvent press = held;
+            held = null;
+            if (press != null && active && isMouseOver(event.x(), event.y())) super.onClick(press, false);
+        }
+
+        @Override public void setFocused(boolean focused) {
+            super.setFocused(focused);
+            if (!focused) held = null;
+        }
+
         @Override protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float dt) {
             Identifier image = !active ? disabled : isHoveredOrFocused() ? hover : normal;
+            long now = System.nanoTime();
+            float target = active && isHoveredOrFocused() ? -1f : 0f;
+            if (held != null && isMouseOver(mx, my)) lift = 1f;
+            else if (lastDraw != 0) lift += (target - lift) * (float) -Math.expm1((lastDraw - now) / 65_000_000.0);
+            lastDraw = now;
+            g.pose().pushMatrix();
+            g.pose().translate(0f, lift);
             g.blit(RenderPipelines.GUI_TEXTURED, image, getX(), getY(), 0, 0,
                 getWidth(), getHeight(), getWidth(), getHeight());
+            g.pose().popMatrix();
         }
     }
 }

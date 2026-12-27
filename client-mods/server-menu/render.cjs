@@ -84,26 +84,26 @@ async function draw({name,icon,first}) {
             panel(0,0,w,h,state==='_disabled'?'#94a3b8':main?(hot?'#174581':blue):'#e8edf3')
             if(main){
                 label('서버 접속',68,11.6,11.8,690,'#fff',52)
-                box(101,11,8,1,'#fff')
-                for(let i=-3;i<=3;i++) box(108-Math.abs(i),11+i,1,1,'#fff')
+                box(101,10.5,9,2,'#fff')
+                for(let i=-3;i<=3;i++) box(108.5-Math.abs(i),10.5+i,2,2,'#fff')
             } else if(cancel) {
                 label('접속 취소',74,11.6,10,690,foreground)
             } else if(id==='settings'){
                 label('설정',41,9.6,10,690,foreground)
                 for(const i of [-2,2]){
-                    box(19,9+i,8,1,foreground)
+                    box(19,8.75+i,8,1.5,foreground)
                     box(19+(i<0?5:1),8+i,2,3,foreground)
                 }
             } else {
                 label('게임 종료',41,9.6,10,690,foreground,46)
-                box(12,5,1,5,foreground)
+                box(11.75,4.5,1.5,5,foreground)
                 for(const side of [-1,1]){
-                    box(12+2*side,6,1,1,foreground)
-                    box(12+3*side,7,1,1,foreground)
-                    box(12+4*side,8,1,4,foreground)
-                    box(12+3*side,12,1,1,foreground)
+                    box(11.75+2.5*side,5.5,1.5,1.5,foreground)
+                    box(11.75+3.5*side,6.5,1.5,1.5,foreground)
+                    box(11.75+4*side,8,1.5,3.5,foreground)
+                    box(11.75+3*side,11.5,1.5,1.5,foreground)
                 }
-                box(10,13,5,1,foreground)
+                box(10,12.5,5,1.5,foreground)
             }
             save(id+state)
         }
