@@ -1,5 +1,5 @@
 {
-  "version": "1.0.422",
+  "version": "1.0.423",
   "discord": {
     "clientId": "1552647446025216110"
   },
@@ -5250,7 +5250,7 @@
         "largeImageText": "혜안져스 미메시스",
         "largeImageKey": "https://github.com/AliceGameLand/AliceGameLand-Distribution/releases/download/mimesis-v1.0.405/mimesis.png"
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "address": "alicehiyam-oracle.dreamcraft.kr:25566",
       "minecraftVersion": "26.2",
       "javaOptions": {
@@ -6077,13 +6077,13 @@
           }
         },
         {
-          "id": "plasmovoice-neoforge-26.2-2.1.17.jar",
-          "name": "plasmovoice-neoforge-26.2-2.1.17.jar",
+          "id": "plasmovoice-neoforge-26.2-2.2.2.jar",
+          "name": "plasmovoice-neoforge-26.2-2.2.2.jar",
           "type": "File",
           "artifact": {
-            "size": 12220926,
-            "MD5": "2a18a77d6e366345ea69d4f226e041c1",
-            "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QqZ4grre/plasmovoice-neoforge-26.2-2.1.17.jar",
+            "size": 14370304,
+            "MD5": "d67208bd0197046b7fb3f824d2167385",
+            "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/Lr0gOEmj/plasmovoice-neoforge-26.2-2.2.2.jar",
             "path": "mods/plasmovoice-neoforge-26.2-2.1.17.jar"
           }
         },
