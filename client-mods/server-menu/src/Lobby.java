@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
+import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.ServerList;
@@ -142,6 +143,7 @@ public final class Lobby extends Screen {
     private static final Identifier PERCENT = texture("percent");
 
     public static void drawLoading(GuiGraphicsExtractor g, boolean hover) {
+        if (Minecraft.getInstance().gui.overlay() instanceof LoadingOverlay) return;
         drawProgress(g, PackProgress.downloading() ? 3 : PackSession.stage, PackProgress.progress(), true, hover);
     }
 
@@ -154,40 +156,25 @@ public final class Lobby extends Screen {
     }
 
     public static void drawTerrain(GuiGraphicsExtractor g, float progress) {
-        // A late resource pack takes priority without drawing a second card over terrain.
+        // Only the pack overlay may advance the animation when terrain is rendered underneath.
+        if (Minecraft.getInstance().gui.overlay() instanceof LoadingOverlay) return;
         if (PackProgress.downloading()) drawProgress(g, 3, PackProgress.progress(), false, false);
         else if (PackSession.stage == 2) drawProgress(g, 2, -1, false, false);
         else drawProgress(g, 4, progress, false, false);
     }
 
-    private static int previousStage = -1;
-    private static long lastFrame;
-    private static float displayed = -1;
-
-    // Frame-rate independent smoothing. Do not carry progress across requests or stages.
-    private static float interpolate(int stage, float target, long now) {
-        long elapsed = now - lastFrame;
-        if (stage != previousStage || elapsed > 500_000_000L || target < 0 || displayed < 0 || target < displayed) {
-            displayed = target;
-        } else {
-            // Ease even large download callbacks without holding up the next screen.
-            double dt = Math.min(elapsed, 50_000_000L);
-            displayed += (target - displayed) * (float) -Math.expm1(-dt / 90_000_000.0);
-            if (target - displayed < 0.0005f) displayed = target;
-        }
-        previousStage = stage;
-        lastFrame = now;
-        return displayed;
-    }
+    private static final ProgressMotion MOTION = new ProgressMotion();
 
     private static void drawProgress(GuiGraphicsExtractor g, int stage, float fraction, boolean cancel, boolean hover) {
         int x = (g.guiWidth() - 184) / 2, y = (g.guiHeight() - 184) / 2;
-        long now = System.nanoTime();
-        fraction = interpolate(stage, Float.isFinite(fraction) ? Math.clamp(fraction, -1, 1) : -1, now);
-        int percent = fraction < 0 ? -1 : (int)(fraction * 100);
+        var gui = Minecraft.getInstance().gui;
+        int source = stage == 3 ? PackProgress.requestId()
+            : System.identityHashCode(gui.overlay() != null ? gui.overlay() : gui.screen());
+        MOTION.update(stage, source, fraction, System.nanoTime());
+        int percent = MOTION.percent;
         g.blit(RenderPipelines.GUI_TEXTURED, CARD, x, y, 0, 0, 184, 184, 184, 184);
         g.blit(RenderPipelines.GUI_TEXTURED, LOADING, x + 18, y + 99, 0, stage * 12, 148, 12, 148, 60);
-        drawBar(g, x + 26, y + 121, fraction, now);
+        drawBar(g, x + 26, y + 121);
         if (!cancel) {
             if (percent >= 0) {
                 g.blit(RenderPipelines.GUI_TEXTURED, PERCENT, x + 72, y + 146,
@@ -198,19 +185,17 @@ public final class Lobby extends Screen {
         g.blit(RenderPipelines.GUI_TEXTURED, hover ? CANCEL_HOVER : CANCEL, x + 18, y + 143, 0, 0, 148, 22, 148, 22);
     }
 
-    // Keep both ends rounded by sampling the two ends of the same full-width texture.
-    private static void drawBar(GuiGraphicsExtractor g, int x, int y, float fraction, long now) {
+    private static void drawBar(GuiGraphicsExtractor g, int x, int y) {
         g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, x, y, 0, 1, 132, 6, 132, 16);
-        if (fraction == 0) return;
-        // Animate in texture pixels so high GUI scales do not magnify rounding steps.
-        float pixels = 528 * fraction;
-        float offset = 0;
-        if (fraction < 0) {
-            double phase = (now % 2_600_000_000L) * Math.PI / 1_300_000_000.0;
-            double speed = Math.sin(phase);
-            pixels = 116 + (float)(68 * speed * speed);
-            offset = (float)((528 - pixels) * (1 - Math.cos(phase)) * 0.5);
-        }
+        if (MOTION.blend < 1) drawFill(g, x, y, MOTION.oldLeft, MOTION.oldWidth, 1 - MOTION.blend);
+        drawFill(g, x, y, MOTION.left, MOTION.width, MOTION.blend);
+    }
+
+    private static void drawFill(GuiGraphicsExtractor g, int x, int y, float left, float length, float alpha) {
+        if (length <= 0 || alpha <= 0) return;
+        int tint = (Math.round(alpha * 255) << 24) | 0xffffff;
+        float pixels = 528 * length;
+        float offset = 528 * left;
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(0.25f, 0.25f);
@@ -218,8 +203,8 @@ public final class Lobby extends Screen {
         int width = Math.max(1, Math.round(pixels));
         g.pose().scale(pixels / width, 1f);
         int cap = Math.min(12, width / 2);
-        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 36, width - cap, 24, 528, 64);
-        if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 528 - cap, 36, cap, 24, 528, 64);
+        g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, 0, 0, 0, 36, width - cap, 24, 528, 64, tint);
+        if (cap > 0) g.blit(RenderPipelines.GUI_TEXTURED, PROGRESS, width - cap, 0, 528 - cap, 36, cap, 24, 528, 64, tint);
         g.pose().popMatrix();
     }
 

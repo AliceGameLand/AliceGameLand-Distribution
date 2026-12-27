@@ -20,6 +20,8 @@ public final class PackProgress implements HttpUtil.DownloadProgressListener {
 
     public static boolean downloading() { return active != null; }
 
+    static int requestId() { return System.identityHashCode(active); }
+
     public static float progress() {
         PackProgress current = active;
         return current == null ? -1 : current.fraction;
