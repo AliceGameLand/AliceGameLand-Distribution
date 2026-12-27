@@ -239,6 +239,11 @@ await fsp.writeFile(optionsFile, [
     'onboardAccessibility:false',
     'tutorialStep:none',
     'guiScale:4',
+    'fov:0.5',
+    'soundCategory_music:0.0',
+    'maxFps:140',
+    'skipMultiplayerWarning:true',
+    'realmsNotifications:false',
     ''
 ].join('\n'))
 const optionsModule = await fileModule(optionsFile, 'options.txt', 'options.txt')

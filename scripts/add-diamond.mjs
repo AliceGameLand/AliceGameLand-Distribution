@@ -113,7 +113,7 @@ for (const [destination,module] of oldFiles) {
     await fileModule(source,destination,`shader--${path.basename(destination)}`,module.artifact.url)
 }
 const options = path.join(assets,'options.txt')
-await fs.writeFile(options,'lang:ko_kr\nresourcePacks:["vanilla","mod_resources","file/alice-diamond.zip"]\nincompatibleResourcePacks:[]\nguiScale:4\nonboardAccessibility:false\ntutorialStep:none\n')
+await fs.writeFile(options,'lang:ko_kr\nresourcePacks:["vanilla","mod_resources","file/alice-diamond.zip"]\nincompatibleResourcePacks:[]\nguiScale:4\nonboardAccessibility:false\ntutorialStep:none\nfov:0.5\nsoundCategory_music:0.0\nmaxFps:140\nskipMultiplayerWarning:true\nrealmsNotifications:false\n')
 await fileModule(options,'options.txt','options.txt',null,true)
 await fs.mkdir(path.join(delivery,'backups'),{recursive:true})
 const backup = path.join(delivery,'backups',`distribution-before-diamond-${digest(Buffer.from(original),'sha256').slice(0,12)}.json`)
